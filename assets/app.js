@@ -74,3 +74,510 @@
     });
   }
 })();
+
+/* ================= Issue 32 study tools ================= */
+(function () {
+  "use strict";
+  var bar = document.getElementById("studybar");
+  var dataEl = document.getElementById("studyData");
+  if (!bar || !dataEl) return;
+  var root = document.documentElement;
+  var DATA;
+  try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  var K = "geulbaekgae-study-";
+  function get(k, d) { try { var v = window.localStorage.getItem(K + k); return v === null ? d : v; } catch (e) { return d; } }
+  function set(k, v) { try { window.localStorage.setItem(K + k, v); } catch (e) {} }
+  function getJSON(k, d) { try { var v = window.localStorage.getItem(K + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function setJSON(k, v) { try { window.localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function fmt(t) { if (!isFinite(t) || t < 0) t = 0; t = Math.floor(t + 0.001); return Math.floor(t / 60) + ":" + pad(t % 60); }
+
+  function setTopH() {
+    var tb = document.querySelector(".topbar");
+    if (tb) root.style.setProperty("--topbar-h", Math.round(tb.getBoundingClientRect().height) + "px");
+  }
+  setTopH();
+  window.addEventListener("resize", setTopH);
+
+  var moreBtn = $("sbMore");
+  if (moreBtn) {
+    moreBtn.addEventListener("click", function () {
+      var open = bar.classList.toggle("sb-open");
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* ================= audio ================= */
+  var std = $("stdAudio");
+  var fullBtn = $("sbPlay");
+  var seek = $("sbSeek");
+  var curEl = $("sbCur");
+  var durEl = $("sbDur");
+  var repeatBtn = $("sbRepeat");
+  var pairs = $$(".pair[data-para]");
+  var paraBtns = $$(".para-play");
+  var loopBtns = $$(".para-loop");
+  var state = { mode: "full", para: 0 };
+  var rate = parseFloat(get("rate", "1"));
+  if (!(rate >= 0.5 && rate <= 2)) rate = 1;
+  var repeat = get("repeat", "0") === "1";
+  var loopPara = 0;
+  var seeking = false;
+
+  function rateButtons() { return $$(".sb-chip.rate"); }
+  function paintRate() {
+    rateButtons().forEach(function (b) {
+      var on = Math.abs(parseFloat(b.getAttribute("data-rate")) - rate) < 0.001;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function applyRate() { std.playbackRate = rate; }
+  function paintRepeat() {
+    repeatBtn.setAttribute("aria-pressed", repeat ? "true" : "false");
+    repeatBtn.title = repeat ? "반복 재생 켜짐" : "반복 재생 꺼짐";
+  }
+  function pairAt(t) {
+    var acc = 0, secs = DATA.paraSeconds || [], gap = DATA.gap || 0;
+    for (var i = 0; i < secs.length; i++) {
+      if (t >= acc && t < acc + secs[i] + gap) return i + 1;
+      acc += secs[i] + gap;
+    }
+    return secs.length;
+  }
+  function paintAudio() {
+    var playing = state.mode !== null && !std.paused && !std.ended;
+    fullBtn.textContent = playing && state.mode === "full" ? "⏸" : "▶";
+    var flabel = playing && state.mode === "full" ? "전체 오디오 일시정지" : "전체 오디오 재생";
+    fullBtn.setAttribute("aria-label", flabel);
+    fullBtn.title = flabel;
+    fullBtn.classList.toggle("is-playing", playing && state.mode === "full");
+    var active = 0;
+    if (playing) active = state.mode === "para" ? state.para : pairAt(std.currentTime || 0);
+    pairs.forEach(function (p) {
+      var n = parseInt(p.getAttribute("data-para"), 10);
+      p.classList.toggle("is-playing", n === active);
+    });
+    paraBtns.forEach(function (b) {
+      var n = parseInt(b.getAttribute("data-para"), 10);
+      var on = playing && state.mode === "para" && state.para === n;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "⏸ 정지" : "▶ 듣기";
+    });
+    loopBtns.forEach(function (b) {
+      var n = parseInt(b.getAttribute("data-para"), 10);
+      var on = repeat && loopPara === n && state.mode === "para" && state.para === n;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function paintTime() {
+    var d = std.duration;
+    if (isFinite(d) && d > 0) {
+      durEl.textContent = fmt(d);
+      if (!seeking) seek.value = String(Math.min(100, (std.currentTime / d) * 100));
+    }
+    curEl.textContent = fmt(std.currentTime || 0);
+  }
+  function start(mode, para) {
+    if (state.mode === mode && state.para === para) {
+      if (std.ended || (isFinite(std.duration) && std.currentTime >= std.duration - 0.05)) {
+        try { std.currentTime = 0; } catch (e) {}
+      }
+    } else {
+      state.mode = mode; state.para = para || 0;
+      std.src = mode === "full" ? DATA.full : DATA.paras[(para || 1) - 1];
+      std.load();
+    }
+    applyRate();
+    var p = std.play();
+    if (p && p.catch) p.catch(function () { paintAudio(); });
+    paintAudio();
+  }
+  fullBtn.addEventListener("click", function () {
+    if (state.mode !== null && !std.paused) { std.pause(); paintAudio(); return; }
+    if (state.mode === "full") {
+      if (std.ended || (isFinite(std.duration) && std.currentTime >= std.duration - 0.05)) std.currentTime = 0;
+      applyRate();
+      var p = std.play(); if (p && p.catch) p.catch(function () {});
+      paintAudio();
+      return;
+    }
+    loopPara = 0;
+    start("full", 0);
+  });
+  paraBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = parseInt(b.getAttribute("data-para"), 10);
+      if (state.mode === "para" && state.para === n && !std.paused) { std.pause(); paintAudio(); return; }
+      if (loopPara && loopPara !== n) loopPara = 0;
+      start("para", n);
+    });
+  });
+  loopBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = parseInt(b.getAttribute("data-para"), 10);
+      if (loopPara === n && state.mode === "para" && state.para === n) {
+        loopPara = 0;
+        if (!std.paused) std.pause();
+        paintAudio();
+        return;
+      }
+      loopPara = n;
+      repeat = true;
+      set("repeat", "1");
+      paintRepeat();
+      start("para", n);
+    });
+  });
+  repeatBtn.addEventListener("click", function () {
+    repeat = !repeat;
+    if (!repeat) loopPara = 0;
+    set("repeat", repeat ? "1" : "0");
+    paintRepeat();
+    paintAudio();
+  });
+  rateButtons().forEach(function (b) {
+    b.addEventListener("click", function () {
+      rate = parseFloat(b.getAttribute("data-rate")) || 1;
+      set("rate", String(rate));
+      applyRate();
+      paintRate();
+    });
+  });
+  std.addEventListener("loadedmetadata", function () { applyRate(); paintTime(); });
+  std.addEventListener("durationchange", paintTime);
+  std.addEventListener("timeupdate", function () { paintTime(); paintAudio(); });
+  std.addEventListener("play", function () { applyRate(); paintAudio(); });
+  std.addEventListener("pause", paintAudio);
+  std.addEventListener("ended", function () {
+    if (repeat && state.mode !== null) {
+      try { std.currentTime = 0; } catch (e) {}
+      applyRate();
+      var p = std.play(); if (p && p.catch) p.catch(function () { paintAudio(); });
+      return;
+    }
+    paintAudio();
+  });
+  seek.addEventListener("input", function () {
+    seeking = true;
+    var d = std.duration;
+    if (isFinite(d) && d > 0) {
+      std.currentTime = (parseFloat(seek.value) / 100) * d;
+      curEl.textContent = fmt(std.currentTime);
+    }
+  });
+  seek.addEventListener("change", function () { seeking = false; });
+  seek.addEventListener("pointerup", function () { seeking = false; });
+  paintRate(); paintRepeat(); paintAudio(); paintTime();
+
+  /* ================= translation hide / reveal ================= */
+  var news = $("news");
+  var koBtn = $("sbKo");
+  var koHidden = get("kohide", "0") === "1";
+  function paintKo() {
+    if (!news || !koBtn) return;
+    news.classList.toggle("ko-hidden", koHidden);
+    koBtn.setAttribute("aria-pressed", koHidden ? "true" : "false");
+    var lbl = koBtn.querySelector(".lbl") || koBtn;
+    lbl.textContent = koHidden ? "해석 보기" : "해석 숨기기";
+    var ic = koBtn.querySelector(".ic") || koBtn;
+    ic.textContent = koHidden ? "👀" : "🙈";
+    var label = koHidden ? "한국어 해석 모두 보기" : "한국어 해석 모두 가리기";
+    koBtn.title = label;
+    koBtn.setAttribute("aria-label", label);
+  }
+  if (news && koBtn) {
+    koBtn.addEventListener("click", function () {
+      koHidden = !koHidden;
+      set("kohide", koHidden ? "1" : "0");
+      if (koHidden) $$(".pair-col.ko.revealed").forEach(function (c) { c.classList.remove("revealed"); });
+      paintKo();
+    });
+    $$(".ko-cover").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var col = b.closest(".pair-col.ko");
+        if (col) col.classList.add("revealed");
+      });
+    });
+    paintKo();
+  }
+
+  /* ================= font size ================= */
+  var scale = parseFloat(get("scale", "1"));
+  if (!(scale >= 0.9 && scale <= 1.3)) scale = 1;
+  scale = Math.round(scale * 10) / 10;
+  var fsVal = $("sbFsVal"), fsDown = $("sbFsDown"), fsUp = $("sbFsUp");
+  function paintFs() {
+    root.style.setProperty("--fs", String(scale));
+    if (fsVal) fsVal.textContent = Math.round(scale * 100) + "%";
+    if (fsDown) fsDown.disabled = scale <= 0.9001;
+    if (fsUp) fsUp.disabled = scale >= 1.2999;
+  }
+  function stepFs(dir) {
+    scale = Math.round((scale + dir * 0.1) * 10) / 10;
+    if (scale < 0.9) scale = 0.9;
+    if (scale > 1.3) scale = 1.3;
+    set("scale", String(scale));
+    paintFs();
+  }
+  if (fsDown) fsDown.addEventListener("click", function () { stepFs(-1); });
+  if (fsUp) fsUp.addEventListener("click", function () { stepFs(1); });
+  if (fsVal) fsVal.addEventListener("click", function () { scale = 1; set("scale", "1"); paintFs(); });
+  paintFs();
+
+  /* ================= word popup + word book ================= */
+  var layer = $("wordLayer");
+  var wordAudio = $("wordAudio");
+  var vmap = {};
+  DATA.vocab.forEach(function (v) { vmap[v.id] = v; });
+  var saved = getJSON("words", []);
+  if (!Array.isArray(saved)) saved = [];
+  var savedSet = {};
+  saved.forEach(function (id) { if (vmap[id]) savedSet[id] = true; });
+  var savedFilterOn = false;
+  var currentWord = 0, lastFocus = null;
+
+  function countWordAudio() {
+    if (!wordAudio) return;
+    $$(".icon-btn.is-playing, #wordSay.is-playing").forEach(function (b) { b.classList.remove("is-playing"); });
+  }
+  if (wordAudio) {
+    wordAudio.addEventListener("ended", countWordAudio);
+  }
+  function speakWord(v, btn) {
+    if (!v) return;
+    if (v.audio && wordAudio) {
+      wordAudio.src = DATA.audioBase + v.audio;
+      wordAudio.playbackRate = 1;
+      try { wordAudio.currentTime = 0; } catch (e) {}
+      var p = wordAudio.play();
+      if (p && p.catch) p.catch(function () {});
+      if (btn) { btn.classList.add("is-playing"); }
+    } else if (window.speechSynthesis) {
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(v.w);
+        u.lang = "en-US";
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+        if (btn) { btn.classList.add("is-playing"); setTimeout(function () { btn.classList.remove("is-playing"); }, 1100); }
+      } catch (e) {}
+    }
+  }
+  function applySavedFilter() {
+    var area = $("vocabArea");
+    if (!area) return;
+    area.classList.toggle("only-saved", savedFilterOn);
+    var shown = 0;
+    $$(".vocab-card[data-id]", area).forEach(function (c) {
+      var on = !!savedSet[c.getAttribute("data-id")];
+      var hide = savedFilterOn && !on;
+      c.hidden = hide;
+      if (!hide && savedFilterOn) shown++;
+    });
+    var empty = $("vocabEmpty");
+    if (empty) empty.hidden = !(savedFilterOn && shown === 0);
+    var extraBox = $("vocabMore");
+    if (extraBox && savedFilterOn) {
+      var hasExtra = $$("#vocabExtra .vocab-card[data-id]").some(function (c) { return !!savedSet[c.getAttribute("data-id")]; });
+      if (hasExtra) extraBox.open = true;
+    }
+  }
+  function paintSaved() {
+    $$(".w[data-w]").forEach(function (b) { b.classList.toggle("saved", !!savedSet[b.getAttribute("data-w")]); });
+    $$(".vocab-card[data-id]").forEach(function (c) {
+      var id = c.getAttribute("data-id");
+      var on = !!savedSet[id];
+      c.classList.toggle("saved", on);
+      var st = c.querySelector(".vocab-star");
+      if (st) {
+        st.setAttribute("aria-pressed", on ? "true" : "false");
+        st.textContent = on ? "★" : "☆";
+        st.title = on ? "내 단어장에서 빼기" : "내 단어장 저장";
+      }
+    });
+    var cnt = 0;
+    for (var k in savedSet) if (savedSet[k]) cnt++;
+    var sc = $("savedCount");
+    if (sc) sc.textContent = String(cnt);
+    if (currentWord && $("wordSave")) {
+      var on = !!savedSet[currentWord];
+      var wb = $("wordSave");
+      wb.setAttribute("aria-pressed", on ? "true" : "false");
+      wb.textContent = on ? "★ 내 단어장 저장됨" : "☆ 내 단어장 저장";
+    }
+    applySavedFilter();
+  }
+  function toggleSave(id) {
+    if (!vmap[id]) return;
+    if (savedSet[id]) delete savedSet[id]; else savedSet[id] = true;
+    var arr = [];
+    for (var k in savedSet) if (savedSet[k]) arr.push(parseInt(k, 10));
+    arr.sort(function (a, b) { return a - b; });
+    setJSON("words", arr);
+    paintSaved();
+  }
+  function openWord(id, opener) {
+    var v = vmap[id];
+    if (!v || !layer) return;
+    currentWord = id;
+    lastFocus = opener || null;
+    $("wordHead").textContent = v.w;
+    $("wordPos").textContent = v.pos;
+    $("wordIpa").textContent = v.ipa || "";
+    $("wordKo").textContent = v.ko;
+    var note = $("wordNote");
+    if (note) { note.textContent = v.note ? ("활용: " + v.note) : ""; note.hidden = !v.note; }
+    $("wordEx").textContent = v.ex;
+    $("wordExko").textContent = v.exko;
+    var on = !!savedSet[id];
+    var wb = $("wordSave");
+    if (wb) { wb.setAttribute("aria-pressed", on ? "true" : "false"); wb.textContent = on ? "★ 내 단어장 저장됨" : "☆ 내 단어장 저장"; }
+    layer.hidden = false;
+    document.body.classList.add("word-open");
+    var c = $("wordClose"); if (c) c.focus();
+  }
+  function closeWord() {
+    if (!layer || layer.hidden) return;
+    layer.hidden = true;
+    document.body.classList.remove("word-open");
+    currentWord = 0;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    lastFocus = null;
+  }
+  if (layer) {
+    $$(".w[data-w]").forEach(function (b) {
+      b.addEventListener("click", function () { openWord(parseInt(b.getAttribute("data-w"), 10), b); });
+    });
+    $("wordClose").addEventListener("click", closeWord);
+    var bd = layer.querySelector(".word-backdrop");
+    if (bd) bd.addEventListener("click", closeWord);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWord(); });
+    $("wordSay").addEventListener("click", function () { speakWord(vmap[currentWord], $("wordSay")); });
+    $("wordSave").addEventListener("click", function () { if (currentWord) toggleSave(currentWord); });
+  }
+  $$(".vocab-audio").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var c = b.closest(".vocab-card");
+      if (!c) return;
+      speakWord(vmap[parseInt(c.getAttribute("data-id"), 10)], b);
+    });
+  });
+  $$(".vocab-star").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var c = b.closest(".vocab-card");
+      if (c) toggleSave(parseInt(c.getAttribute("data-id"), 10));
+    });
+  });
+  var sf = $("savedFilter");
+  if (sf) sf.addEventListener("click", function () {
+    savedFilterOn = !savedFilterOn;
+    sf.setAttribute("aria-pressed", savedFilterOn ? "true" : "false");
+    applySavedFilter();
+  });
+  paintSaved();
+
+  /* ================= quiz ================= */
+  var quizKey = "quiz-" + DATA.slug;
+  var answers = getJSON(quizKey, {});
+  if (!answers || typeof answers !== "object" || Array.isArray(answers)) answers = {};
+  var qmap = {};
+  DATA.quiz.forEach(function (q) { qmap[q.id] = q; });
+  Object.keys(answers).forEach(function (k) { if (!qmap[k]) delete answers[k]; });
+  var qEls = $$(".quiz-q[data-qid]");
+  var quizCorrect = $("quizCorrect"), quizDone = $("quizDone");
+  $$(".quiz-total").forEach(function (e) { e.textContent = String(DATA.quiz.length); });
+
+  function optionButtons(li) { return $$(".qopt", li); }
+  function applyAnswer(li, pick) {
+    var q = qmap[li.getAttribute("data-qid")];
+    if (!q) return;
+    var ok = pick === q.a;
+    li.setAttribute("data-answered", "1");
+    li.classList.toggle("is-correct", ok);
+    li.classList.toggle("is-wrong", !ok);
+    optionButtons(li).forEach(function (b) {
+      var i = parseInt(b.getAttribute("data-i"), 10);
+      b.disabled = true;
+      b.classList.remove("correct", "wrong", "dim");
+      if (i === q.a) b.classList.add("correct");
+      else if (i === pick) b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    var res = li.querySelector(".qres");
+    if (res) { res.hidden = false; res.textContent = ok ? "정답" : "오답"; res.className = "qres " + (ok ? "ok" : "ng"); }
+    var ex = li.querySelector(".qex");
+    if (ex) ex.hidden = false;
+  }
+  function resetAnswer(li) {
+    li.removeAttribute("data-answered");
+    li.classList.remove("is-correct", "is-wrong");
+    optionButtons(li).forEach(function (b) { b.disabled = false; b.classList.remove("correct", "wrong", "dim"); });
+    var res = li.querySelector(".qres");
+    if (res) { res.hidden = true; res.textContent = ""; res.className = "qres"; }
+    var ex = li.querySelector(".qex");
+    if (ex) ex.hidden = true;
+  }
+  function paintQuiz() {
+    var done = 0, correct = 0;
+    var tabStat = {};
+    DATA.quizTabs.forEach(function (t) { tabStat[t.id] = { done: 0, total: 0 }; });
+    DATA.quiz.forEach(function (q) {
+      tabStat[q.tab].total += 1;
+      if (typeof answers[q.id] === "number") {
+        done += 1;
+        tabStat[q.tab].done += 1;
+        if (answers[q.id] === q.a) correct += 1;
+      }
+    });
+    if (quizCorrect) quizCorrect.textContent = String(correct);
+    if (quizDone) quizDone.textContent = String(done);
+    $$(".qtab[data-tab]").forEach(function (b) {
+      var t = b.getAttribute("data-tab");
+      var st = tabStat[t];
+      if (!st) return;
+      var qn = b.querySelector(".qn");
+      if (qn) qn.textContent = st.done + "/" + st.total;
+    });
+  }
+  qEls.forEach(function (li) {
+    var qid = li.getAttribute("data-qid");
+    optionButtons(li).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (li.getAttribute("data-answered") === "1") return;
+        var pick = parseInt(b.getAttribute("data-i"), 10);
+        answers[qid] = pick;
+        setJSON(quizKey, answers);
+        applyAnswer(li, pick);
+        paintQuiz();
+      });
+    });
+    if (typeof answers[qid] === "number") applyAnswer(li, answers[qid]);
+  });
+  var resetBtn = $("quizReset");
+  if (resetBtn) resetBtn.addEventListener("click", function () {
+    answers = {};
+    try { window.localStorage.removeItem(K + quizKey); } catch (e) {}
+    qEls.forEach(resetAnswer);
+    paintQuiz();
+  });
+  $$(".qtab[data-tab]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.getAttribute("data-tab");
+      $$(".qtab[data-tab]").forEach(function (x) {
+        var on = x === b;
+        x.setAttribute("aria-selected", on ? "true" : "false");
+        x.classList.toggle("active", on);
+        x.tabIndex = on ? 0 : -1;
+      });
+      $$(".quiz-panel[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== t; });
+    });
+  });
+  paintQuiz();
+
+  /* preload the full-track metadata so the total time shows before the first play */
+  state.mode = "full"; state.para = 0;
+  std.src = DATA.full;
+  try { std.load(); } catch (e) {}
+})();

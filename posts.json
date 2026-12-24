@@ -1,7 +1,29 @@
 {
   "site": {
     "name": "글백개의 Econ Daily English",
+    "koreanName": "글백개 블로그 — 글백개 경제영어",
+    "aliases": [
+      "글백개",
+      "글백개 블로그",
+      "글백개 경제영어",
+      "이콘 데일리 잉글리시",
+      "경제영어 뉴스",
+      "매일 경제영어"
+    ],
     "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
+    "description": "글백개 블로그는 글백개 경제영어 · 이콘 데일리 잉글리시(Econ Daily English)입니다. 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트.",
+    "keywords": [
+      "글백개",
+      "글백개 블로그",
+      "글백개 경제영어",
+      "이콘 데일리 잉글리시",
+      "경제영어 뉴스",
+      "매일 경제영어",
+      "Econ Daily English",
+      "경제영어",
+      "시사영어",
+      "영어공부"
+    ],
     "url": "https://geulbaekgae-art.github.io/",
     "rss": "https://geulbaekgae-art.github.io/rss.xml",
     "language": "ko",
@@ -37,12 +59,36 @@
         "반도체수출통제",
         "미중무역휴전",
         "EconDailyEnglish",
-        "글백개"
+        "글백개",
+        "경제영어 뉴스",
+        "매일 경제영어",
+        "이콘 데일리 잉글리시",
+        "글백개 경제영어",
+        "글백개 블로그",
+        "Econ Daily English"
       ],
       "excerpt": "중국이 미국 반도체 수출통제법에 맞서 희토류 수출 전면 금지까지 검토 중입니다. 2024년 중국의 자석용 희토류 정제 점유율은 91%, 고성능 영구자석은 94%. 미·중 무역휴전은 2027년 7월 10일까지 6개월 연장됐지만, 칩 법안은 여전히 휴전 바깥에 있습니다.",
       "description": "중국이 미국 반도체 수출통제법에 맞서 희토류 수출 전면 금지까지 검토 중입니다. 2024년 중국 점유율(정제 91%·영구자석 94%), 미·중 무역휴전 6개월 연장(2027년 7월 10일), 트럼프의 ‘무역전쟁 우려’ 발언까지 — 오늘의 경제 뉴스를 영어로 읽고 핵심 어휘 10개와 표현 4개를 익혀 보세요. (Econ Daily English Issue 32 · B1 중급)",
       "thumbnail": "assets/chart32.png",
-      "chart": "assets/chart32.png"
+      "chart": "assets/chart32.png",
+      "study": {
+        "audio": true,
+        "speed": [
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "repeat": true,
+        "translationToggle": true,
+        "vocabPopup": true,
+        "wordbook": true,
+        "quiz": 23,
+        "fontScale": [
+          0.9,
+          1.3
+        ]
+      }
     }
   ]
 }
