@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>글백개의 Econ Daily English</title>
+    <link>https://geulbaekgae-art.github.io/</link>
+    <atom:link href="https://geulbaekgae-art.github.io/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>매일 아침 경제 뉴스로 배우는 실전 영어 노트</description>
+    <language>ko</language>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 +0900</lastBuildDate>
+    <item>
+      <title>[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)</title>
+      <link>https://geulbaekgae-art.github.io/posts/issue-32.html</link>
+      <guid isPermaLink="true">https://geulbaekgae-art.github.io/posts/issue-32.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0900</pubDate>
+      <description>중국이 미국 반도체 수출통제법에 맞서 희토류 수출 전면 금지까지 검토 중입니다. 2024년 중국의 자석용 희토류 정제 점유율은 91%, 고성능 영구자석은 94%. 미·중 무역휴전은 2027년 7월 10일까지 6개월 연장됐지만, 칩 법안은 여전히 휴전 바깥에 있습니다.</description>
+      <category>경제영어</category>
+      <category>시사영어</category>
+      <category>영어공부</category>
+      <category>희토류</category>
+      <category>반도체수출통제</category>
+      <category>미중무역휴전</category>
+      <category>EconDailyEnglish</category>
+      <category>글백개</category>
+    </item>
+  </channel>
+</rss>
