@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1b6b87"/>
-  <text x="32" y="44" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="34" font-weight="800" fill="#ffffff">글</text>
+  <rect width="64" height="64" rx="16" fill="#0d223c"/>
+  <text x="32" y="41" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="32" font-weight="800" fill="#ffffff">글</text>
+  <rect x="20" y="49" width="24" height="4" rx="2" fill="#ffd166"/>
 </svg>

@@ -1,17 +1,23 @@
 {
   "site": {
-    "name": "글백개의 Econ Daily English",
+    "name": "글백개 · @geulbaekgae2026",
     "koreanName": "글백개 블로그 — 글백개 경제영어",
+    "handle": "@geulbaekgae2026",
     "aliases": [
       "글백개",
       "글백개 블로그",
       "글백개 경제영어",
       "이콘 데일리 잉글리시",
       "경제영어 뉴스",
-      "매일 경제영어"
+      "매일 경제영어",
+      "중등 수학 4주 완성",
+      "중1 수학 1학기",
+      "중2 수학 1학기",
+      "중3 수학 1학기",
+      "오답 진단 학습지"
     ],
     "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
-    "description": "글백개 블로그는 글백개 경제영어 · 이콘 데일리 잉글리시(Econ Daily English)입니다. 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트.",
+    "description": "글백개(@geulbaekgae2026) 공식 블로그 — 중1·중2·중3 수학 1학기 「4주 완성」 오답 진단 학습지 무료 맛보기 4쪽 PDF와 매일 아침 경제 영어 Econ Daily English를 한 곳에. 유튜브 쇼츠·인스타그램에서 본 문제의 해설이 여기서 이어집니다.",
     "keywords": [
       "글백개",
       "글백개 블로그",
@@ -19,17 +25,59 @@
       "이콘 데일리 잉글리시",
       "경제영어 뉴스",
       "매일 경제영어",
+      "중등 수학 4주 완성",
+      "중1 수학 1학기",
+      "중2 수학 1학기",
+      "중3 수학 1학기",
+      "오답 진단 학습지",
       "Econ Daily English",
       "경제영어",
       "시사영어",
-      "영어공부"
+      "영어공부",
+      "@geulbaekgae2026"
     ],
     "url": "https://geulbaekgae-art.github.io/",
     "rss": "https://geulbaekgae-art.github.io/rss.xml",
     "language": "ko",
-    "author": "글백개"
+    "author": "글백개",
+    "social": {
+      "youtube": "https://www.youtube.com/@geulbaekgae2026",
+      "instagram": "https://www.instagram.com/geulbaekgae2026/"
+    },
+    "channels": {
+      "ctee": "https://ctee.kr/place/geulbaekgae"
+    },
+    "series": {
+      "math": {
+        "name": "중등 수학 「4주 완성」",
+        "grades": [
+          {
+            "grade": "중1",
+            "title": "중1 수학 1학기 「4주 완성」",
+            "cover": "assets/math/m1-cover.png",
+            "sample": "assets/samples/math-m1-free-sample.pdf"
+          },
+          {
+            "grade": "중2",
+            "title": "중2 수학 1학기 「4주 완성」",
+            "cover": "assets/math/m2-cover.png",
+            "sample": "assets/samples/math-m2-free-sample.pdf"
+          },
+          {
+            "grade": "중3",
+            "title": "중3 수학 1학기 「4주 완성」",
+            "cover": "assets/math/m3-cover.png",
+            "sample": "assets/samples/math-m3-free-sample.pdf"
+          }
+        ]
+      },
+      "econ": {
+        "name": "Econ Daily English",
+        "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트"
+      }
+    }
   },
-  "updated": "2026-12-24",
+  "updated": "2026-12-27",
   "filters": [
     "전체",
     "경제영어",

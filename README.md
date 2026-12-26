@@ -1,14 +1,22 @@
-# 글백개 블로그 — 글백개 경제영어 · 이콘 데일리 잉글리시
+# 글백개 · @geulbaekgae2026 — 중등 수학 「4주 완성」 · Econ Daily English
 
-> 매일 경제영어 뉴스로 배우는 실전 영어 노트 · 글백개 경제영어(Econ Daily English)
+> 글백개(@geulbaekgae2026) 공식 블로그 — 중등 수학 학습지와 매일 아침 경제 영어
 
 - 블로그 주소: https://geulbaekgae-art.github.io/
+- YouTube: https://www.youtube.com/@geulbaekgae2026
+- Instagram: https://www.instagram.com/geulbaekgae2026/
 - 첫 글: Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
 
-**글백개 블로그**는 **글백개 경제영어** 시리즈 — **이콘 데일리 잉글리시**(Econ Daily English)입니다.
-매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트로,
-3줄 요약 · 영·한 대조 본문 · 원어민 음성(배속·반복 듣기) · 본문 어휘 팝업과 내 단어장 ·
-인터랙티브 미니 퀴즈 · 글씨 크기 조절까지 한 페이지에서 공부할 수 있습니다.
+**글백개 · @geulbaekgae2026** 블로그는 두 시리즈를 한 브랜드(네이비 `#0d223c` + 골드 `#f4b740`)로 묶었습니다.
+
+1. **중등 수학 1학기 「4주 완성」**: 중1·중2·중3 수학 1학기 오답 진단 학습지(각 69쪽·80문항).
+   홈 첫 화면(`#math`)에서 학년별 표지·무료 맛보기 4쪽 PDF(`assets/samples/math-m{1,2,3}-free-sample.pdf`) 바로 가기,
+   전체 세트는 크티 '글백개'(https://ctee.kr/place/geulbaekgae)로 이어집니다. (유튜브 쇼츠·인스타그램 릴스 → 프로필 링크 → 이 블로그 → 무료 맛보기)
+2. **Econ Daily English(글백개 경제영어 · 이콘 데일리 잉글리시)**: 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트.
+   3줄 요약 · 영·한 대조 본문 · 원어민 음성(배속·반복 듣기) · 본문 어휘 팝업과 내 단어장 · 미니 퀴즈 · 글씨 크기 조절.
+
+홈·글 페이지 상단바와 푸터마다 `글백개 · @geulbaekgae2026`, YouTube/Instagram 바로가기를 둡니다.
+(2026-12-27 통일 개편 — 공개 핸들은 인스타그램·유튜브 모두 `@geulbaekgae2026` 하나만 사용합니다.)
 
 ## Issue 32 학습 기능
 
@@ -27,21 +35,29 @@
 ```
 .
 ├── .nojekyll            # GitHub Pages가 Jekyll 처리 없이 정적 파일을 그대로 서빙
-├── index.html           # 블로그 홈 (소개 + 태그 필터 + Issue 카드 목록)
+├── index.html           # 블로그 홈 (브랜드 + 수학 「4주 완성」 무료 맛보기 + Econ Daily Issue 목록)
 ├── posts/
 │   └── issue-32.html    # Issue 32 본문 (학습 도구 + 인터랙티브 퀴즈)
 ├── assets/
 │   ├── style.css        # 공통 스타일 (라이트/다크 자동, 반응형)
 │   ├── app.js           # 다크 모드 토글 + 태그 필터 + 학습 도구(오디오·해석·단어장·퀴즈·글씨 크기)
-│   ├── favicon.svg
+│   ├── favicon.svg      # 네이비 + 골드 '글'
+│   ├── og-brand.png     # 홈 대표 OG 이미지 1200×630 (글백개 · @geulbaekgae2026)
+│   ├── math/            # 중1·중2·중3 표지 썸네일 (m1-cover.png ~ m3-cover.png, 480×679)
+│   ├── samples/         # 무료 맛보기 4쪽 PDF (math-m1/m2/m3-free-sample.pdf)
 │   ├── chart32.png      # Issue 32 대표 차트
 │   ├── pg1.png          # Issue 32 1쪽 미리보기
 │   └── audio/           # Issue 32 원어민 음성 MP3 (p1~p4, full, v01~v10)
-├── posts.json           # 발행된 Issue 인덱스 (자동 발행·미니앱 연동용)
+├── posts.json           # 발행된 Issue 인덱스 + 브랜드/채널/수학 시리즈 정보 (자동 발행·미니앱 연동용)
 ├── rss.xml              # RSS 2.0 피드
 ├── sitemap.xml          # 사이트맵
 └── robots.txt
 ```
+
+## 생성 원본
+
+이 저장소의 파일은 `work/gh-pages-blog-src/build_blog.py`가 만들어냅니다(생성 결과물을 직접 고치지 말고 원본을 고칩니다).
+브랜드 에셋(표지·무료 맛보기 PDF·OG 카드)은 `work/gh-pages-blog-src/brand-assets/`에 있습니다.
 
 ## 새 Issue 발행 방법
 
@@ -63,7 +79,7 @@
 
 ## 검색어
 
-글백개 · 글백개 블로그 · 글백개 경제영어 · 이콘 데일리 잉글리시 · 경제영어 뉴스 · 매일 경제영어 · Econ Daily English
+글백개 · @geulbaekgae2026 · 글백개 블로그 · 중등 수학 4주 완성 · 중1 수학 1학기 · 중2 수학 1학기 · 중3 수학 1학기 · 오답 진단 학습지 · 글백개 경제영어 · 이콘 데일리 잉글리시 · 경제영어 뉴스 · 매일 경제영어 · Econ Daily English
 
 ## 원칙
 
@@ -72,4 +88,4 @@
 - 본문은 공개 사실과 수치만 참고해 새로 쓴 문장으로 작성하고, 출처를 밝힙니다.
 - 모든 페이지는 라이트/다크 모드 자동(`prefers-color-scheme`)이며 390px 휴대폰부터 1280px 데스크톱까지 가로 스크롤이 없어야 합니다.
 
-© 2026 글백개 · Econ Daily English
+© 2026 글백개 · @geulbaekgae2026
