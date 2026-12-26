@@ -1,22 +1,25 @@
-# 글백개 · @geulbaekgae2026 — 중등 수학 「4주 완성」 · Econ Daily English
+# 글백개 · @geulbaekgae2026 — 글백개 시리즈 허브 (중등 수학 · Econ Daily English · 파이썬 · IELTS)
 
-> 글백개(@geulbaekgae2026) 공식 블로그 — 중등 수학 학습지와 매일 아침 경제 영어
+> 글백개(@geulbaekgae2026) 공식 블로그 — 학습서와 해설 노트를 한 곳에 모은 멀티 시리즈 허브
 
 - 블로그 주소: https://geulbaekgae-art.github.io/
 - YouTube: https://www.youtube.com/@geulbaekgae2026
 - Instagram: https://www.instagram.com/geulbaekgae2026/
 - 첫 글: Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
 
-**글백개 · @geulbaekgae2026** 블로그는 두 시리즈를 한 브랜드(네이비 `#0d223c` + 골드 `#f4b740`)로 묶었습니다.
+**글백개 · @geulbaekgae2026** 블로그는 특정 과목 하나가 아니라 **여러 시리즈를 한 브랜드(네이비 `#0d223c` + 골드 `#f4b740`)** 로 묶는 허브입니다.
+홈 첫 화면(`#series`)의 카드 그리드가 시리즈 입구이고, 새 시리즈는 `build_blog.py`의 `SERIES` 목록에 항목 하나만 추가하면 카드가 생깁니다.
 
-1. **중등 수학 1학기 「4주 완성」**: 중1·중2·중3 수학 1학기 오답 진단 학습지(각 69쪽·80문항).
-   홈 첫 화면(`#math`)에서 학년별 표지·무료 맛보기 4쪽 PDF(`assets/samples/math-m{1,2,3}-free-sample.pdf`) 바로 가기,
-   전체 세트는 크티 '글백개'(https://ctee.kr/place/geulbaekgae)로 이어집니다. (유튜브 쇼츠·인스타그램 릴스 → 프로필 링크 → 이 블로그 → 무료 맛보기)
-2. **Econ Daily English(글백개 경제영어 · 이콘 데일리 잉글리시)**: 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트.
+1. **중등 수학 「4주 완성」** (📐): 중1·중2·중3 수학 1학기 오답 진단 학습지(각 69쪽·80문항).
+   시리즈 카드 → 하위 섹션(`#math`)에서 학년별 표지·무료 맛보기 4쪽 PDF(`assets/samples/math-m{1,2,3}-free-sample.pdf`) 바로 받기,
+   전체 세트는 크티 '글백개'(https://ctee.kr/place/geulbaekgae)로 이어집니다.
+2. **Econ Daily English(글백개 경제영어 · 이콘 데일리 잉글리시)** (📰): 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트 (`#feed`).
    3줄 요약 · 영·한 대조 본문 · 원어민 음성(배속·반복 듣기) · 본문 어휘 팝업과 내 단어장 · 미니 퀴즈 · 글씨 크기 조절.
+3. **파이썬 독학 입문 완성편** (🐍): 65쪽·12레슨 독학서. 표지(`assets/series/python-cover.png`)만 공개하고 **「오픈 준비 중」** 배지 — 무료 맛보기·판매 채널은 준비되는 대로 카드에 연결합니다.
+4. **IELTS Speaking 실전 공략서** (🗣️): Band 6.0·7.0·7.5 시리즈. Band 6.0은 크티(https://ctee.kr/item/store/134056)·부크크(https://bookk.co.kr/bookStore/6b2a045f9d7fdf0e14c31f24)에서 공개, 7.0·7.5는 출시 준비 중.
 
-홈·글 페이지 상단바와 푸터마다 `글백개 · @geulbaekgae2026`, YouTube/Instagram 바로가기를 둡니다.
-(2026-12-27 통일 개편 — 공개 핸들은 인스타그램·유튜브 모두 `@geulbaekgae2026` 하나만 사용합니다.)
+홈 상단바는 `시리즈` · `Econ Daily` · `▶ YouTube` · `◎ Instagram` · `🌙`, 글 페이지 상단바와 푸터도 같은 브랜드로 통일됩니다.
+(2026-12-27 통일 개편 v2 — 공개 핸들은 인스타그램·유튜브 모두 `@geulbaekgae2026` 하나만 사용합니다.)
 
 ## Issue 32 학습 기능
 
@@ -35,7 +38,7 @@
 ```
 .
 ├── .nojekyll            # GitHub Pages가 Jekyll 처리 없이 정적 파일을 그대로 서빙
-├── index.html           # 블로그 홈 (브랜드 + 수학 「4주 완성」 무료 맛보기 + Econ Daily Issue 목록)
+├── index.html           # 블로그 홈 (브랜드 + 「글백개 시리즈」 허브 + 수학 「4주 완성」 무료 맛보기 + Econ Daily Issue 목록)
 ├── posts/
 │   └── issue-32.html    # Issue 32 본문 (학습 도구 + 인터랙티브 퀴즈)
 ├── assets/
@@ -44,6 +47,7 @@
 │   ├── favicon.svg      # 네이비 + 골드 '글'
 │   ├── og-brand.png     # 홈 대표 OG 이미지 1200×630 (글백개 · @geulbaekgae2026)
 │   ├── math/            # 중1·중2·중3 표지 썸네일 (m1-cover.png ~ m3-cover.png, 480×679)
+│   ├── series/          # 시리즈 카드 표지 (python-cover.png · ielts-cover.png, 480×679)
 │   ├── samples/         # 무료 맛보기 4쪽 PDF (math-m1/m2/m3-free-sample.pdf)
 │   ├── chart32.png      # Issue 32 대표 차트
 │   ├── pg1.png          # Issue 32 1쪽 미리보기
@@ -79,7 +83,7 @@
 
 ## 검색어
 
-글백개 · @geulbaekgae2026 · 글백개 블로그 · 중등 수학 4주 완성 · 중1 수학 1학기 · 중2 수학 1학기 · 중3 수학 1학기 · 오답 진단 학습지 · 글백개 경제영어 · 이콘 데일리 잉글리시 · 경제영어 뉴스 · 매일 경제영어 · Econ Daily English
+글백개 · @geulbaekgae2026 · 글백개 블로그 · 글백개 시리즈 · 중등 수학 4주 완성 · 중1 수학 1학기 · 중2 수학 1학기 · 중3 수학 1학기 · 오답 진단 학습지 · 글백개 경제영어 · 이콘 데일리 잉글리시 · 경제영어 뉴스 · 매일 경제영어 · Econ Daily English · 파이썬 독학 입문 완성편 · IELTS Speaking 실전 공략서
 
 ## 원칙
 

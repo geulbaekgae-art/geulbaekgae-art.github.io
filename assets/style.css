@@ -148,7 +148,8 @@ button { font: inherit; color: inherit; }
 .topnav a { color: var(--ink-2); font-size: 13.5px; font-weight: 600; padding: 7px 10px; border-radius: 999px; white-space: nowrap; }
 .topnav a:hover { background: var(--surface-2); color: var(--ink); text-decoration: none; }
 .topnav .nav-short { display: none; }
-.topnav a.nav-ic { width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; border: 1px solid var(--line); background: var(--surface); font-size: 13px; line-height: 1; }
+.topnav a.nav-ic { width: auto; height: 34px; padding: 0 11px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid var(--line); background: var(--surface); font-size: 12.5px; font-weight: 700; line-height: 1; border-radius: 999px; }
+.topnav .nav-sym { font-size: 13px; line-height: 1; }
 .topnav a.nav-ic:hover { border-color: var(--line-2); background: var(--surface); }
 .topnav a.nav-yt { color: #d93025; }
 .topnav a.nav-ig { color: #c13584; }
@@ -179,9 +180,47 @@ button { font: inherit; color: inherit; }
 .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .pill a { color: var(--ink-2); }
 
-/* ---------- home: math spotlight (중1·중2·중3 「4주 완성」) ---------- */
-.math { padding: 34px 0 8px; }
-.math h2 { margin: 0; font-size: clamp(22px, 3.3vw, 31px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.26; word-break: keep-all; }
+/* ---------- home: series hub (글백개 시리즈, #series) ---------- */
+.series { padding: 34px 0 8px; }
+.series h2 { margin: 0; font-size: clamp(24px, 3.6vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.24; word-break: keep-all; }
+.series-lead { margin: 10px 0 0; max-width: 780px; color: var(--ink-2); font-size: 15.5px; word-break: keep-all; }
+.series-lead strong { color: var(--ink); font-weight: 800; }
+.series-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.series-card { --sc: var(--g1); --sc-soft: var(--g1-soft); --sc-on: var(--gc-on); display: flex; gap: 14px; padding: 16px 16px 15px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--sc); border-radius: var(--radius); box-shadow: var(--shadow-sm); min-width: 0; }
+.series-card.s-econ { --sc: var(--g2); --sc-soft: var(--g2-soft); }
+.series-card.s-python { --sc: var(--warm); --sc-soft: var(--warm-soft); }
+.series-card.s-ielts { --sc: var(--g3); --sc-soft: var(--g3-soft); }
+.sc-cover { flex: none; position: relative; width: 92px; align-self: flex-start; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: #ffffff; box-shadow: 0 3px 12px rgba(13, 34, 60, .16); }
+.sc-cover img { width: 100%; height: auto; aspect-ratio: 480 / 679; object-fit: cover; display: block; }
+.sc-cover-stack { width: 100px; height: 134px; border: 0; border-radius: 0; background: transparent; box-shadow: none; overflow: visible; display: block; }
+.sc-cover-stack img { position: absolute; top: 0; width: 68px; height: auto; border-radius: 5px; border: 1px solid var(--line); background: #ffffff; box-shadow: 0 3px 10px rgba(13, 34, 60, .22); }
+.sc-cover-stack .st1 { left: 0; top: 10px; transform: rotate(-4deg); }
+.sc-cover-stack .st2 { left: 16px; top: 0; z-index: 1; }
+.sc-cover-stack .st3 { left: 32px; top: 12px; transform: rotate(4deg); }
+.sc-cover-stack:hover .st1 { transform: rotate(-6deg) translateX(-3px); }
+.sc-cover-stack:hover .st3 { transform: rotate(6deg) translateX(3px); }
+.sc-icon { width: 92px; height: 130px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--sc); background: var(--sc-soft); font-size: 42px; line-height: 1; }
+.sc-body { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+.sc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+.sc-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--sc); color: var(--sc-on); font-size: 11.5px; font-weight: 800; line-height: 1.5; white-space: nowrap; }
+.sc-badge.soon { background: var(--surface-2); color: var(--ink-2); border: 1px dashed var(--line-2); }
+.sc-kind { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+.sc-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.36; word-break: keep-all; }
+.sc-emoji { margin-right: 4px; }
+.sc-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); word-break: keep-all; }
+.sc-meta { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
+.sc-meta li { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--sc-soft); color: var(--ink-2); white-space: nowrap; }
+.sc-actions { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; max-width: 100%; }
+.sc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 36px; max-width: 100%; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--sc); font-size: 12.5px; font-weight: 800; line-height: 1.25; text-align: center; }
+.sc-btn.primary { background: var(--sc); color: var(--sc-on); }
+.sc-btn.primary:hover { text-decoration: none; filter: brightness(.95); }
+.sc-btn.ghost { background: var(--sc-soft); color: var(--ink); }
+.sc-btn.ghost:hover { text-decoration: none; background: var(--sc); color: var(--sc-on); }
+.sc-note { margin: 0; padding-top: 5px; font-size: 12px; font-weight: 600; color: var(--ink-3); word-break: keep-all; }
+
+/* ---------- home: math detail (「시리즈」 아래 하위 섹션, #math) ---------- */
+.math { margin-top: 26px; padding: 24px 0 8px; border-top: 1px dashed var(--line-2); }
+.math h3 { margin: 0; font-size: clamp(20px, 2.9vw, 27px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.26; word-break: keep-all; }
 .math-lead { margin: 10px 0 0; max-width: 760px; color: var(--ink-2); font-size: 15.5px; word-break: keep-all; }
 .math-lead strong { color: var(--ink); font-weight: 800; }
 .grade-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -252,7 +291,7 @@ button { font: inherit; color: inherit; }
 .follow h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; }
 .follow-desc { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; word-break: keep-all; }
 .follow .social-row { margin-top: 14px; }
-#math, #feed { scroll-margin-top: 70px; }
+#series, #math, #feed { scroll-margin-top: 70px; }
 
 /* ---------- footer ---------- */
 .site-footer { margin-top: 48px; border-top: 1px solid var(--line); }
@@ -474,6 +513,7 @@ body.word-open { overflow: hidden; }
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .grade-grid { grid-template-columns: minmax(0, 1fr); }
+  .series-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .about-grid { grid-template-columns: minmax(0, 1fr); }
@@ -511,13 +551,24 @@ body.word-open { overflow: hidden; }
   .hero-actions .social-btn { min-height: 50px; padding: 7px 12px; }
   .social-ic { width: 32px; height: 32px; }
   .feed { padding-top: 24px; }
-  .math { padding: 26px 0 6px; }
+  .series { padding: 26px 0 6px; }
+  .series-card { gap: 12px; padding: 13px 13px 12px; }
+  .sc-cover { width: 78px; }
+  .sc-cover-stack { width: 86px; height: 114px; }
+  .sc-cover-stack img { width: 58px; }
+  .sc-cover-stack .st2 { left: 14px; }
+  .sc-cover-stack .st3 { left: 28px; }
+  .sc-icon { width: 78px; height: 112px; font-size: 36px; }
+  .math { margin-top: 20px; padding-top: 18px; }
+  .math { padding-bottom: 6px; }
   .math-cta { padding: 15px 16px; }
   .mc-btn { width: 100%; justify-content: center; }
   .follow { padding: 20px 18px; }
   .social-btn { flex: 1 1 100%; max-width: none; }
   .topnav .nav-long { display: none; }
   .topnav .nav-short { display: inline; }
+  .topnav .nav-ext { display: none; }
+  .topnav a.nav-ic { width: 34px; padding: 0; }
   .card-body { padding: 18px 18px; }
   .about { padding: 20px 18px; }
   .sum-item { padding: 16px 16px; }
