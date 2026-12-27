@@ -82,8 +82,8 @@
       "econ": {
         "name": "Econ Daily English",
         "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
-        "latest": 34,
-        "issues": 3
+        "latest": 35,
+        "issues": 4
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
@@ -110,7 +110,7 @@
       }
     }
   },
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "filters": [
     "전체",
     "경제영어",
@@ -118,9 +118,64 @@
     "반도체",
     "일본·성장전략",
     "에너지·LNG",
-    "EU"
+    "EU",
+    "배달·플랫폼"
   ],
   "posts": [
+    {
+      "issue": 35,
+      "slug": "issue-35",
+      "path": "posts/issue-35.html",
+      "url": "https://geulbaekgae-art.github.io/posts/issue-35.html",
+      "title": "[경제영어] 무료 배달의 딜레마 — 원룸·오피스텔 56.5% ‘거의 다 무료 배달’, 수수료 상한제는 국회서 1년 넘게 멈춰 (Econ Daily #35)",
+      "title_en": "Free Delivery, Who Pays? Korea’s Delivery Fee Cap Stalls",
+      "date": "2026-12-28",
+      "level": "B1 중급",
+      "tags": [
+        "경제영어",
+        "배달·플랫폼"
+      ],
+      "keywords": [
+        "경제영어",
+        "시사영어",
+        "영어공부",
+        "무료배달",
+        "배달앱수수료",
+        "수수료상한제",
+        "EconDailyEnglish",
+        "글백개",
+        "경제영어 뉴스",
+        "매일 경제영어",
+        "이콘 데일리 잉글리시",
+        "글백개 경제영어",
+        "글백개 블로그",
+        "Econ Daily English"
+      ],
+      "excerpt": "서울소비자공익네트워크가 성인 1,000명을 조사했습니다. 오피스텔·원룸 거주자의 56.5%가 주문하는 끼니가 거의 모두 ‘무료 배달’로 온다고 답해 아파트 거주자(39.9%)를 크게 앞섰고, 무료 배달이 사라지면 주문을 절반 이하로 줄이겠다는 응답은 79.3%에 달했습니다. 배달앱 수수료 상한제는 발의 1년이 넘도록 국회 정무위 소위 문턱을 넘지 못했습니다.",
+      "description": "서울소비자공익네트워크가 전국 만 19~59세 성인 1,000명을 조사했습니다. 오피스텔·원룸 거주자의 56.5%가 주문하는 끼니가 거의 모두 ‘무료 배달’로 온다고 답해 아파트 거주자(39.9%)를 크게 앞섰고, 주문마다 3,000원 안팎의 배달비를 내야 하면 절반 이하로 줄이겠다는 응답은 오피스텔·원룸 79.3%·1인 가구 74.7%였습니다. 주 2회 이상 주문한다는 오피스텔·원룸 거주자는 40.2%, 1인 가구는 전체 가구의 36.6%입니다. 여당이 추진하는 배달앱 수수료 상한제(주문액의 15% 안팎)는 1년 넘게 국회 정무위 소위에서 멈춰 있고, 자영업자와 라이더 일부도 법안을 반대합니다 — 오늘의 경제 뉴스를 영어로 읽고 핵심 어휘 20개와 표현 8개, 25문항 퀴즈로 익혀 보세요. (Econ Daily English Issue 35 · B1 중급)",
+      "thumbnail": "assets/chart35.png",
+      "chart": "assets/chart35.png",
+      "study": {
+        "audio": false,
+        "tts": true,
+        "speed": [
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "repeat": false,
+        "translationToggle": true,
+        "vocabPopup": true,
+        "wordbook": true,
+        "quiz": 25,
+        "quizLayout": "two-column",
+        "fontScale": [
+          0.9,
+          1.3
+        ]
+      }
+    },
     {
       "issue": 34,
       "slug": "issue-34",
