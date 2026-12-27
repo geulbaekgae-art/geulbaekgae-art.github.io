@@ -87,8 +87,9 @@
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
-        "status": "coming-soon",
-        "pages": 65
+        "status": "free-sample-live",
+        "pages": 65,
+        "sample": "assets/samples/python-free-sample.pdf"
       },
       "ielts": {
         "name": "IELTS Speaking 실전 공략서",

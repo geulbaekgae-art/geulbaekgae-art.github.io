@@ -16,7 +16,7 @@
    전체 세트는 크티 '글백개'(https://ctee.kr/place/geulbaekgae)로 이어집니다.
 2. **Econ Daily English(글백개 경제영어 · 이콘 데일리 잉글리시)** (📰): 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트 (`#feed`).
    3줄 요약 · 영·한 대조 본문 · 원어민 음성(배속·반복 듣기) · 본문 어휘 팝업과 내 단어장 · 미니 퀴즈 · 글씨 크기 조절.
-3. **파이썬 독학 입문 완성편** (🐍): 65쪽·12레슨 독학서. 표지(`assets/series/python-cover.png`)만 공개하고 **「오픈 준비 중」** 배지 — 무료 맛보기·판매 채널은 준비되는 대로 카드에 연결합니다.
+3. **파이썬 독학 입문 완성편** (🐍): 65쪽·12레슨 독학서. **「무료 맛보기 공개」** 배지 — 시리즈 카드에서 무료 맛보기 7쪽 PDF(`assets/samples/python-free-sample.pdf`)를 바로 받고, 판매 채널은 준비되는 대로 카드에 연결합니다.
 4. **IELTS Speaking 실전 공략서** (🗣️): Band 6.0·7.0·7.5 시리즈. Band 6.0은 크티(https://ctee.kr/item/store/134056)·부크크(https://bookk.co.kr/bookStore/6b2a045f9d7fdf0e14c31f24)에서 공개, 7.0·7.5는 출시 준비 중.
 
 홈 상단바는 `시리즈` · `Econ Daily` · `▶ YouTube` · `◎ Instagram` · `🌙`, 글 페이지 상단바와 푸터도 같은 브랜드로 통일됩니다.
@@ -59,7 +59,7 @@
 │   ├── og-brand.png     # 홈 대표 OG 이미지 1200×630 (글백개 · @geulbaekgae2026)
 │   ├── math/            # 중1·중2·중3 표지 썸네일 (m1-cover.png ~ m3-cover.png, 480×679)
 │   ├── series/          # 시리즈 카드 표지 (python-cover.png · ielts-cover.png, 480×679)
-│   ├── samples/         # 무료 맛보기 4쪽 PDF (math-m1/m2/m3-free-sample.pdf)
+│   ├── samples/         # 무료 맛보기 PDF (math-m1/m2/m3-free-sample.pdf · python-free-sample.pdf)
 │   ├── chart32.png      # Issue 32 대표 차트
 │   ├── chart33.png      # Issue 33 대표 차트
 │   ├── chart34.png      # Issue 34 대표 차트
