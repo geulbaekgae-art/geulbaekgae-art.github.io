@@ -84,6 +84,7 @@
   var root = document.documentElement;
   var DATA;
   try { DATA = JSON.parse(dataEl.textContent); } catch (e) { return; }
+  var HAS_AUDIO = DATA.audio !== false;
   var K = "geulbaekgae-study-";
   function get(k, d) { try { var v = window.localStorage.getItem(K + k); return v === null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { window.localStorage.setItem(K + k, v); } catch (e) {} }
@@ -109,6 +110,7 @@
     });
   }
 
+  function initMp3Audio() {
   /* ================= audio ================= */
   var std = $("stdAudio");
   var fullBtn = $("sbPlay");
@@ -270,6 +272,118 @@
   seek.addEventListener("change", function () { seeking = false; });
   seek.addEventListener("pointerup", function () { seeking = false; });
   paintRate(); paintRepeat(); paintAudio(); paintTime();
+
+  /* preload the full-track metadata so the total time shows before the first play */
+  state.mode = "full"; state.para = 0;
+  std.src = DATA.full;
+  try { std.load(); } catch (e) {}
+  }
+
+  /* Issue 33+: browser speech synthesis (no MP3) — same studybar, reads the EN paragraphs */
+  function initTtsAudio() {
+    var syn = window.speechSynthesis || null;
+    var ttsPlayBtn = $("sbPlay");
+    var ttsStopBtn = $("sbStop");
+    var ttsStatus = $("sbTrack");
+    var ttsRate = parseFloat(get("rate", "1"));
+    if (!(ttsRate >= 0.5 && ttsRate <= 2)) ttsRate = 1;
+    var ttsToken = 0;
+    var ttsFull = false;
+    function ttsRateBtns() { return $$(".sb-chip.rate"); }
+    function ttsPaintRate() {
+      ttsRateBtns().forEach(function (b) {
+        var on = Math.abs(parseFloat(b.getAttribute("data-rate")) - ttsRate) < 0.001;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    function ttsResetBtns() {
+      $$(".pair.is-playing").forEach(function (p) { p.classList.remove("is-playing"); });
+      $$(".para-play").forEach(function (b) {
+        b.setAttribute("aria-pressed", "false");
+        b.textContent = "▶ 듣기";
+      });
+      if (ttsPlayBtn) {
+        ttsPlayBtn.textContent = "▶";
+        ttsPlayBtn.classList.remove("is-playing");
+        ttsPlayBtn.setAttribute("aria-label", "전체 오디오 재생");
+        ttsPlayBtn.title = "전체 오디오 재생";
+      }
+      if (ttsStatus) ttsStatus.textContent = "원어민 음성 · 4문단";
+    }
+    function ttsStop() {
+      ttsToken += 1;
+      ttsFull = false;
+      if (syn) { try { syn.cancel(); } catch (e) {} }
+      ttsResetBtns();
+    }
+    function ttsSpeak(text, onend) {
+      if (!syn || !window.SpeechSynthesisUtterance) { if (onend) onend(); return; }
+      try { syn.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = ttsRate;
+      u.onend = function () { if (onend) onend(); };
+      u.onerror = function () { if (onend) onend(); };
+      try { syn.speak(u); } catch (e) { if (onend) onend(); }
+    }
+    function ttsPairs() { return $$(".pair[data-para]"); }
+    function ttsPlay(list, idx, token, single) {
+      if (token !== ttsToken) return;
+      if (idx >= list.length) { ttsStop(); return; }
+      var pair = list[idx];
+      $$(".pair.is-playing").forEach(function (p) { p.classList.remove("is-playing"); });
+      $$(".para-play").forEach(function (b) { if (b !== pair.querySelector(".para-play")) { b.setAttribute("aria-pressed", "false"); b.textContent = "▶ 듣기"; } });
+      pair.classList.add("is-playing");
+      var n = parseInt(pair.getAttribute("data-para"), 10);
+      var btn = pair.querySelector(".para-play");
+      if (btn) { btn.setAttribute("aria-pressed", "true"); btn.textContent = "⏸ 정지"; }
+      if (ttsPlayBtn && !single) {
+        ttsPlayBtn.textContent = "⏸";
+        ttsPlayBtn.classList.add("is-playing");
+        ttsPlayBtn.setAttribute("aria-label", "전체 오디오 정지");
+      }
+      if (ttsStatus) ttsStatus.textContent = single ? ("듣는 중 · 문단 " + n) : ("듣는 중 · 문단 " + n + " / " + list.length);
+      var p = pair.querySelector(".pair-col.en p");
+      ttsSpeak(p ? p.textContent : "", function () {
+        if (btn) { btn.setAttribute("aria-pressed", "false"); btn.textContent = "▶ 듣기"; }
+        if (token !== ttsToken) return;
+        if (single) { ttsStop(); return; }
+        ttsPlay(list, idx + 1, token, false);
+      });
+    }
+    if (ttsPlayBtn) ttsPlayBtn.addEventListener("click", function () {
+      if (ttsFull) { ttsStop(); return; }
+      var list = ttsPairs();
+      if (!list.length) return;
+      ttsStop();
+      ttsToken += 1;
+      ttsFull = true;
+      ttsPlay(list, 0, ttsToken, false);
+    });
+    if (ttsStopBtn) ttsStopBtn.addEventListener("click", function () { ttsStop(); });
+    $$(".para-play").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var n = parseInt(b.getAttribute("data-para"), 10);
+        var pair = document.getElementById("para-" + n);
+        if (!pair) return;
+        var wasPlaying = pair.classList.contains("is-playing");
+        ttsStop();
+        if (wasPlaying) return;
+        ttsToken += 1;
+        ttsPlay([pair], 0, ttsToken, true);
+      });
+    });
+    ttsRateBtns().forEach(function (b) {
+      b.addEventListener("click", function () {
+        ttsRate = parseFloat(b.getAttribute("data-rate")) || 1;
+        set("rate", String(ttsRate));
+        ttsPaintRate();
+      });
+    });
+    ttsPaintRate();
+    ttsResetBtns();
+  }
+  if (HAS_AUDIO) initMp3Audio(); else initTtsAudio();
 
   /* ================= translation hide / reveal ================= */
   var news = $("news");
@@ -509,6 +623,10 @@
     if (res) { res.hidden = false; res.textContent = ok ? "정답" : "오답"; res.className = "qres " + (ok ? "ok" : "ng"); }
     var ex = li.querySelector(".qex");
     if (ex) ex.hidden = false;
+    var ansBox = li.querySelector(".qans");
+    if (ansBox) ansBox.hidden = false;
+    var hint = li.querySelector(".qhint");
+    if (hint) hint.hidden = true;
   }
   function resetAnswer(li) {
     li.removeAttribute("data-answered");
@@ -518,16 +636,21 @@
     if (res) { res.hidden = true; res.textContent = ""; res.className = "qres"; }
     var ex = li.querySelector(".qex");
     if (ex) ex.hidden = true;
+    var ansBox = li.querySelector(".qans");
+    if (ansBox) ansBox.hidden = true;
+    var hint = li.querySelector(".qhint");
+    if (hint) hint.hidden = false;
   }
   function paintQuiz() {
     var done = 0, correct = 0;
     var tabStat = {};
-    DATA.quizTabs.forEach(function (t) { tabStat[t.id] = { done: 0, total: 0 }; });
+    (DATA.quizTabs || []).forEach(function (t) { tabStat[t.id] = { done: 0, total: 0 }; });
     DATA.quiz.forEach(function (q) {
-      tabStat[q.tab].total += 1;
+      var ts = tabStat[q.tab];
+      if (ts) ts.total += 1;
       if (typeof answers[q.id] === "number") {
         done += 1;
-        tabStat[q.tab].done += 1;
+        if (ts) ts.done += 1;
         if (answers[q.id] === q.a) correct += 1;
       }
     });
@@ -575,9 +698,4 @@
     });
   });
   paintQuiz();
-
-  /* preload the full-track metadata so the total time shows before the first play */
-  state.mode = "full"; state.para = 0;
-  std.src = DATA.full;
-  try { std.load(); } catch (e) {}
 })();

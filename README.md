@@ -6,6 +6,7 @@
 - YouTube: https://www.youtube.com/@geulbaekgae2026
 - Instagram: https://www.instagram.com/geulbaekgae2026/
 - 첫 글: Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
+- 발행 호(최신순): Issue 34 — [[경제영어] EU, 1월 1일 러시아산 LNG 수입 전면 금지…가스 저장 충전율 54.7%, 한파가 변수 (Econ Daily #34)](https://geulbaekgae-art.github.io/posts/issue-34.html) · Issue 33 — [[경제영어] 일본, 5년간 민관 160조엔 성장전략 확정…반도체 39조4천억엔·2027년도 예산안 사상 최대 151조6,587억엔 (Econ Daily #33)](https://geulbaekgae-art.github.io/posts/issue-33.html) · Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
 
 **글백개 · @geulbaekgae2026** 블로그는 특정 과목 하나가 아니라 **여러 시리즈를 한 브랜드(네이비 `#0d223c` + 골드 `#f4b740`)** 로 묶는 허브입니다.
 홈 첫 화면(`#series`)의 카드 그리드가 시리즈 입구이고, 새 시리즈는 `build_blog.py`의 `SERIES` 목록에 항목 하나만 추가하면 카드가 생깁니다.
@@ -30,6 +31,14 @@
 - ✍️ **미니 퀴즈** — 즉시 채점 + 해설, 풀이 저장, 다시 풀기
 - 🔠 **글씨 크기** — 90% ~ 130%
 
+## Issue 33 · 34 학습 기능
+
+- ✍️ **좌 문제 / 우 정답·해설 2단 병렬 퀴즈** — 어휘 확인 4 · 독해 5 · 단어·숙어 테스트 16(Part A·B·C) = 25문항. 보기를 누르면 오른쪽 패널에 정답·해설이 바로 열리고, 760px 이하의 휴대폰에서는 문제 아래로 스택됩니다.
+- 🎧 **영어 음성 듣기** — 브라우저 음성 합성(speechSynthesis)으로 문단별 `▶ 듣기` · 전체 `▶` · 배속 `0.75×~1.5×`
+- 💡 **어휘 하이라이트 · 내 단어장** — 본문 표시 단어를 탭하면 IPA·품사·뜻·예문 팝업, 어휘 20개 카드(10 + 10)
+- 👀 **해석 가리기** · 🔠 **글씨 크기** — 90% ~ 130%
+- 💬 **토론 질문 Q1–Q5** — 관점 A / B 영·한 모범답안 접어 보기
+
 ## 구성
 
 이 블로그는 GitHub Actions 워크플로 없이 **순수 정적 사이트**(HTML/CSS + `.nojekyll`)를
@@ -40,7 +49,9 @@
 ├── .nojekyll            # GitHub Pages가 Jekyll 처리 없이 정적 파일을 그대로 서빙
 ├── index.html           # 블로그 홈 (브랜드 + 「글백개 시리즈」 허브 + 수학 「4주 완성」 무료 맛보기 + Econ Daily Issue 목록)
 ├── posts/
-│   └── issue-32.html    # Issue 32 본문 (학습 도구 + 인터랙티브 퀴즈)
+│   ├── issue-32.html    # Issue 32 본문 (학습 도구 + 인터랙티브 퀴즈)
+│   ├── issue-33.html    # Issue 33 본문 (2단 병렬 퀴즈 + 브라우저 음성 듣기)
+│   └── issue-34.html    # Issue 34 본문 (2단 병렬 퀴즈 + 브라우저 음성 듣기)
 ├── assets/
 │   ├── style.css        # 공통 스타일 (라이트/다크 자동, 반응형)
 │   ├── app.js           # 다크 모드 토글 + 태그 필터 + 학습 도구(오디오·해석·단어장·퀴즈·글씨 크기)
@@ -50,7 +61,11 @@
 │   ├── series/          # 시리즈 카드 표지 (python-cover.png · ielts-cover.png, 480×679)
 │   ├── samples/         # 무료 맛보기 4쪽 PDF (math-m1/m2/m3-free-sample.pdf)
 │   ├── chart32.png      # Issue 32 대표 차트
+│   ├── chart33.png      # Issue 33 대표 차트
+│   ├── chart34.png      # Issue 34 대표 차트
 │   ├── pg1.png          # Issue 32 1쪽 미리보기
+│   ├── pg33.png         # Issue 33 1쪽 미리보기
+│   ├── pg34.png         # Issue 34 1쪽 미리보기
 │   └── audio/           # Issue 32 원어민 음성 MP3 (p1~p4, full, v01~v10)
 ├── posts.json           # 발행된 Issue 인덱스 + 브랜드/채널/수학 시리즈 정보 (자동 발행·미니앱 연동용)
 ├── rss.xml              # RSS 2.0 피드
