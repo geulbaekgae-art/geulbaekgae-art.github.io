@@ -87,9 +87,13 @@
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
-        "status": "free-sample-live",
+        "status": "on-sale",
         "pages": 65,
-        "sample": "assets/samples/python-free-sample.pdf"
+        "price": 9900,
+        "sample": "assets/samples/python-free-sample.pdf",
+        "links": {
+          "ctee": "https://ctee.kr/item/store/142286"
+        }
       },
       "ielts": {
         "name": "IELTS Speaking 실전 공략서",

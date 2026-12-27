@@ -16,7 +16,7 @@
    전체 세트는 크티 '글백개'(https://ctee.kr/place/geulbaekgae)로 이어집니다.
 2. **Econ Daily English(글백개 경제영어 · 이콘 데일리 잉글리시)** (📰): 매일 경제영어 뉴스 한 편을 영어로 읽고 한국어로 확인하는 실전 영어 노트 (`#feed`).
    3줄 요약 · 영·한 대조 본문 · 원어민 음성(배속·반복 듣기) · 본문 어휘 팝업과 내 단어장 · 미니 퀴즈 · 글씨 크기 조절.
-3. **파이썬 독학 입문 완성편** (🐍): 65쪽·12레슨 독학서. **「무료 맛보기 공개」** 배지 — 시리즈 카드에서 무료 맛보기 7쪽 PDF(`assets/samples/python-free-sample.pdf`)를 바로 받고, 판매 채널은 준비되는 대로 카드에 연결합니다.
+3. **파이썬 독학 입문 완성편** (🐍): 65쪽·12레슨 독학서. **「판매 중 · 9,900원」** 배지 — 시리즈 카드에서 크티(https://ctee.kr/item/store/142286)로 바로 구매하고, 무료 맛보기 7쪽 PDF(`assets/samples/python-free-sample.pdf`)도 바로 받습니다. 다른 판매처는 준비되는 대로 연결합니다.
 4. **IELTS Speaking 실전 공략서** (🗣️): Band 6.0·7.0·7.5 시리즈. Band 6.0은 크티(https://ctee.kr/item/store/134056)·부크크(https://bookk.co.kr/bookStore/6b2a045f9d7fdf0e14c31f24)에서 공개, 7.0·7.5는 출시 준비 중.
 
 홈 상단바는 `시리즈` · `Econ Daily` · `▶ YouTube` · `◎ Instagram` · `🌙`, 글 페이지 상단바와 푸터도 같은 브랜드로 통일됩니다.
