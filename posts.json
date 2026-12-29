@@ -82,8 +82,8 @@
       "econ": {
         "name": "Econ Daily English",
         "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
-        "latest": 36,
-        "issues": 5
+        "latest": 37,
+        "issues": 6
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
@@ -110,7 +110,7 @@
       }
     }
   },
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "filters": [
     "전체",
     "경제영어",
@@ -120,9 +120,66 @@
     "에너지·LNG",
     "EU",
     "배달·플랫폼",
-    "AI·보안"
+    "AI·보안",
+    "증시·배당",
+    "미국금리"
   ],
   "posts": [
+    {
+      "issue": 37,
+      "slug": "issue-37",
+      "path": "posts/issue-37.html",
+      "url": "https://geulbaekgae-art.github.io/posts/issue-37.html",
+      "title": "[경제영어] 삼성전자 배당 막차 12월 28일…잔여 주주환원 55조~75조 원, 미 10년물 5.03%·연준 1월 인상 85% (Econ Daily #37)",
+      "title_en": "Samsung’s Dividend Week: 75 Trillion Won and a 5% Treasury Yield",
+      "date": "2026-12-30",
+      "level": "B1 중급",
+      "tags": [
+        "경제영어",
+        "증시·배당",
+        "미국금리"
+      ],
+      "keywords": [
+        "경제영어",
+        "시사영어",
+        "영어공부",
+        "삼성전자배당",
+        "주주환원",
+        "미국금리",
+        "EconDailyEnglish",
+        "글백개",
+        "경제영어 뉴스",
+        "매일 경제영어",
+        "이콘 데일리 잉글리시",
+        "글백개 경제영어",
+        "글백개 블로그",
+        "Econ Daily English"
+      ],
+      "excerpt": "12월 28일은 삼성전자 주식을 사서 연말 결산배당을 받을 수 있는 마지막 날이고 29일은 배당락일입니다. KB증권은 올해 코스피 주주환원 220조 원 가운데 삼성전자·SK하이닉스가 63%를 차지할 것으로 봤고, 삼성전자에는 55조~75조 원이 남아 있습니다. 미국 10년물 국채금리는 5.032%까지 올라 연준의 1월 25bp 인상 확률이 85%로 반영됐습니다.",
+      "description": "12월 28일은 삼성전자 주식을 사서 연말 결산배당을 받을 수 있는 마지막 날이고 29일은 배당락일, 배당기준일은 31일입니다. KB증권은 올해 코스피 상장사가 자사주 90조 원을 소각하고 현금배당 130조 원을 지급해 모두 220조 원을 주주에게 돌려줄 것으로 추정하며, 삼성전자·SK하이닉스가 그 63%를 차지한다고 봤습니다. 삼성전자는 올해 계획 90조~110조 원 가운데 35조 원을 집행·확정해 55조~75조 원이 남아 있습니다. 같은 달 외국인은 두 종목을 8조 원 넘게 순매도했습니다. 미국 10년물 국채금리는 5.032%, 30년물 5.436%, 2년물 4.86%이고, 11월 PCE 물가 상승률은 3.8%로 예상을 웃돌아 트레이더들은 연준의 1월 25bp 금리 인상 확률을 85%로 반영하고 있습니다 — 오늘의 경제 뉴스를 영어로 읽고 핵심 어휘 20개와 표현 8개, 25문항 퀴즈로 익혀 보세요. (Econ Daily English Issue 37 · B1 중급)",
+      "thumbnail": "assets/chart37.png",
+      "chart": "assets/chart37.png",
+      "study": {
+        "audio": false,
+        "tts": true,
+        "speed": [
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "repeat": false,
+        "translationToggle": true,
+        "vocabPopup": true,
+        "wordbook": true,
+        "quiz": 25,
+        "quizLayout": "two-column",
+        "fontScale": [
+          0.9,
+          1.3
+        ]
+      }
+    },
     {
       "issue": 36,
       "slug": "issue-36",
