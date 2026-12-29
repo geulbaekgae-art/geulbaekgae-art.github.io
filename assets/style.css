@@ -299,6 +299,11 @@ button { font: inherit; color: inherit; }
 .site-footer p { margin: 0; word-break: keep-all; }
 .site-footer strong { color: var(--ink-2); font-weight: 700; }
 .site-footer a { color: var(--ink-2); }
+.site-views { flex: 1 0 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: -2px; font-size: 12.5px; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.site-views .sv-label { font-weight: 700; color: var(--ink-3); margin-right: 2px; }
+.site-views .sv-item { white-space: nowrap; }
+.site-views .sv-item strong { color: var(--ink-2); font-weight: 700; }
+.site-views .sv-sep { color: var(--line-2); }
 
 /* ---------- article ---------- */
 .post { padding: 30px 0 10px; }

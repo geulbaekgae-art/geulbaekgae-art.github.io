@@ -699,3 +699,71 @@
   });
   paintQuiz();
 })();
+
+/* ---------- footer visitor counter (Cloudflare Worker · anonymous UV · KST) ---------- */
+(function () {
+  "use strict";
+  var box = document.getElementById("siteViews");
+  if (!box) return;
+  var api = (box.getAttribute("data-visits-api") || "").replace(/\/+$/, "");
+  if (!api) return;
+  var slots = {
+    today: box.querySelector('[data-sv="today"]'),
+    avg: box.querySelector('[data-sv="avg"]'),
+    total: box.querySelector('[data-sv="total"]')
+  };
+  function fmtInt(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n) || n < 0) return null;
+    return n.toLocaleString("ko-KR");
+  }
+  function fmtAvg(n) {
+    n = Number(n);
+    if (!isFinite(n) || n < 0) return null;
+    return n.toFixed(1);
+  }
+  function paint(d) {
+    if (!d || typeof d !== "object") return;
+    var t = fmtInt(d.today), a = fmtAvg(d.avg), tot = fmtInt(d.total);
+    if (t !== null && slots.today) slots.today.textContent = t;
+    if (a !== null && slots.avg) slots.avg.textContent = a;
+    if (tot !== null && slots.total) slots.total.textContent = tot;
+  }
+  function visitorId() {
+    var k = "geulbaekgae-visitor-id", v = null;
+    try { v = window.localStorage.getItem(k); } catch (e) {}
+    if (!v || !/^[A-Za-z0-9_-]{8,64}$/.test(v)) {
+      v = "v";
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          var b = new Uint8Array(16);
+          window.crypto.getRandomValues(b);
+          for (var i = 0; i < b.length; i++) v += ("0" + b[i].toString(16)).slice(-2);
+        } else {
+          v += String(Math.random()).slice(2) + String(Date.now());
+        }
+      } catch (e) { v += String(Math.random()).slice(2) + String(Date.now()); }
+      try { window.localStorage.setItem(k, v); } catch (e) {}
+    }
+    return v;
+  }
+  function run() {
+    var url = api + "/hit";
+    var body = JSON.stringify({ id: visitorId() });
+    if (window.fetch) {
+      window.fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: body, mode: "cors", cache: "no-store", credentials: "omit", keepalive: true })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(paint)
+        .catch(function () {});
+    } else {
+      try {
+        var x = new XMLHttpRequest();
+        x.open("POST", url, true);
+        x.setRequestHeader("Content-Type", "application/json");
+        x.onload = function () { try { if (x.status === 200) paint(JSON.parse(x.responseText)); } catch (e) {} };
+        x.send(body);
+      } catch (e) {}
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
