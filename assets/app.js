@@ -49,9 +49,10 @@
     }
   }
 
-  /* tag filter on the home page */
+  /* tag filter on the home page — latest 3 full cards + headline-only older rows */
   var filters = document.querySelectorAll(".filter[data-filter]");
-  var cards = document.querySelectorAll(".post-card[data-tags]");
+  var items = document.querySelectorAll(".post-card[data-tags], .post-row[data-tags]");
+  var older = document.getElementById("olderList");
   var empty = document.getElementById("emptyState");
   if (filters.length) {
     Array.prototype.forEach.call(filters, function (btn) {
@@ -63,12 +64,17 @@
           b.setAttribute("aria-pressed", on ? "true" : "false");
         });
         var shown = 0;
-        Array.prototype.forEach.call(cards, function (card) {
-          var tags = (card.getAttribute("data-tags") || "").split(/\s+/);
+        var shownRows = 0;
+        Array.prototype.forEach.call(items, function (item) {
+          var tags = (item.getAttribute("data-tags") || "").split(/\s+/);
           var ok = target === "전체" || tags.indexOf(target) !== -1;
-          card.hidden = !ok;
-          if (ok) shown += 1;
+          item.hidden = !ok;
+          if (ok) {
+            shown += 1;
+            if (item.classList.contains("post-row")) shownRows += 1;
+          }
         });
+        if (older) older.hidden = shownRows === 0;
         if (empty) empty.hidden = shown !== 0;
       });
     });

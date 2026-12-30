@@ -66,6 +66,7 @@
 │   ├── pg1.png          # Issue 32 1쪽 미리보기
 │   ├── pg33.png         # Issue 33 1쪽 미리보기
 │   ├── pg34.png         # Issue 34 1쪽 미리보기
+│   ├── pdf/             # 호별 Econ Daily PDF (Issue32~37-EconDailyEnglish.pdf) — 글마다 PDF 다운로드 버튼
 │   └── audio/           # Issue 32 원어민 음성 MP3 (p1~p4, full, v01~v10)
 ├── posts.json           # 발행된 Issue 인덱스 + 브랜드/채널/수학 시리즈 정보 (자동 발행·미니앱 연동용)
 ├── rss.xml              # RSS 2.0 피드
