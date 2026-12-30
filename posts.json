@@ -82,8 +82,8 @@
       "econ": {
         "name": "Econ Daily English",
         "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
-        "latest": 37,
-        "issues": 6
+        "latest": 38,
+        "issues": 7
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
@@ -110,7 +110,7 @@
       }
     }
   },
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "filters": [
     "전체",
     "경제영어",
@@ -122,9 +122,66 @@
     "배달·플랫폼",
     "AI·보안",
     "증시·배당",
-    "미국금리"
+    "미국금리",
+    "소비·유통"
   ],
   "posts": [
+    {
+      "issue": 38,
+      "slug": "issue-38",
+      "path": "posts/issue-38.html",
+      "url": "https://geulbaekgae-art.github.io/posts/issue-38.html",
+      "title": "[경제영어] ‘부어라 마셔라’는 옛말…점심 뷔페·홈파티로 달라진 송년회 (Econ Daily #38)",
+      "title_en": "Bring On the Lunch Buffet: How Korea’s Year-End Parties Changed",
+      "date": "2026-12-31",
+      "level": "B1 중급",
+      "tags": [
+        "경제영어",
+        "소비·유통"
+      ],
+      "keywords": [
+        "경제영어",
+        "시사영어",
+        "영어공부",
+        "송년회",
+        "점심뷔페",
+        "홈파티",
+        "EconDailyEnglish",
+        "글백개",
+        "경제영어 뉴스",
+        "매일 경제영어",
+        "이콘 데일리 잉글리시",
+        "글백개 경제영어",
+        "글백개 블로그",
+        "Econ Daily English"
+      ],
+      "excerpt": "11월 28일~12월 4일 음식점·주점·카페 등 음식·음료 서비스 부문 신용카드 이용액은 지난해 같은 기간보다 6.4% 줄어 10월 중순 이후 일곱 주 연속 감소했습니다. 같은 주 배달 외식 지출은 8.0% 늘었고, 요기요 ‘파티’ 메뉴 주문은 520%, 크리스마스 케이크 주문은 750% 급증했습니다. 애슐리 평일 50명 이상 단체 예약은 60.3%, 빕스 단체 예약은 약 85% 늘었습니다.",
+      "description": "11월 28일~12월 4일 음식점·주점·카페 등 음식·음료 서비스 부문 신용카드 이용액은 지난해 같은 기간보다 6.4% 줄어 10월 중순 이후 일곱 주 연속 감소했고, 같은 주 전체 신용카드 이용액은 8.3% 늘었습니다. 배달 외식 지출은 8.0% 늘며 홈파티로 옮겨 가 요기요 ‘파티’ 메뉴 주문은 520%, 크리스마스 케이크 주문은 750%(12월 1~22일) 급증했습니다. 뷔페 애슐리는 평일 성인 50명 이상 단체 예약이 60.3% 늘어 279건, 100명 이상 예약의 60.6%가 점심이었고, 빕스 단체 예약도 약 85% 늘었습니다. 직장인 1,000명 설문에서 75.2%가 가볍게 일찍 끝나는 모임을 더 좋아한다고 답했고, 당근의 ‘무알코올’ 검색량은 332% 늘었습니다 — 오늘의 경제 뉴스를 영어로 읽고 핵심 어휘 20개와 표현 8개, 25문항 퀴즈로 익혀 보세요. (Econ Daily English Issue 38 · B1 중급)",
+      "thumbnail": "assets/chart38.png",
+      "chart": "assets/chart38.png",
+      "pdf": "assets/pdf/Issue38-EconDailyEnglish.pdf",
+      "pdfName": "EconDaily-Issue38.pdf",
+      "pdfSize": "0.5MB",
+      "study": {
+        "audio": true,
+        "speed": [
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "repeat": true,
+        "translationToggle": true,
+        "vocabPopup": true,
+        "wordbook": true,
+        "quiz": 25,
+        "quizLayout": "two-column",
+        "fontScale": [
+          0.9,
+          1.3
+        ]
+      }
+    },
     {
       "issue": 37,
       "slug": "issue-37",
