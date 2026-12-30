@@ -706,6 +706,195 @@
   paintQuiz();
 })();
 
+/* ---------- 이콘 워드 (Econ Word) — 토익 숙어집 (2026-12-31) ---------- */
+(function () {
+  "use strict";
+  var app = document.getElementById("ewApp");
+  if (!app) return;
+  var KEY = "geulbaekgae-ew-saved";
+  var cards = Array.prototype.slice.call(app.querySelectorAll(".ew-card"));
+  var sections = Array.prototype.slice.call(app.querySelectorAll(".ew-theme"));
+  var chips = Array.prototype.slice.call(app.querySelectorAll(".ew-chip[data-ew]"));
+  var search = document.getElementById("ewSearch");
+  var countEl = document.getElementById("ewCount");
+  var emptyEl = document.getElementById("ewEmpty");
+  var hideBtn = document.getElementById("ewHideKo");
+  var savedN = document.getElementById("ewSavedN");
+  var filter = "all";
+  var query = "";
+  var saved = [];
+  try { var raw = window.localStorage.getItem(KEY); saved = raw ? JSON.parse(raw) : []; } catch (e) { saved = []; }
+  if (!Array.isArray(saved)) saved = [];
+  saved = saved.map(String);
+
+  function save() { try { window.localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+  function has(id) { return saved.indexOf(id) !== -1; }
+  function norm(s) { return (s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+  function paintStars() {
+    Array.prototype.forEach.call(app.querySelectorAll(".ew-star[data-ew-star]"), function (b) {
+      var id = b.getAttribute("data-ew-star");
+      var on = has(id);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "★" : "☆";
+      var card = b.closest(".ew-card");
+      var phrase = card ? card.querySelector(".ew-phrase") : null;
+      var name = phrase ? phrase.textContent : "";
+      b.setAttribute("aria-label", name + (on ? " 내 숙어장에서 빼기" : " 내 숙어장 저장"));
+      b.title = on ? "내 숙어장에서 빼기" : "내 숙어장 저장";
+    });
+    if (savedN) savedN.textContent = String(saved.length);
+  }
+
+  function apply() {
+    var shown = 0;
+    sections.forEach(function (sec) {
+      var secShown = 0;
+      Array.prototype.forEach.call(sec.querySelectorAll(".ew-card"), function (card) {
+        var id = card.getAttribute("data-ew-id");
+        var theme = card.getAttribute("data-ew-theme");
+        var okFilter = filter === "all" || (filter === "saved" ? has(id) : theme === filter);
+        var hay = norm(card.textContent);
+        var okQuery = !query || hay.indexOf(query) !== -1;
+        var ok = okFilter && okQuery;
+        card.hidden = !ok;
+        if (ok) { shown += 1; secShown += 1; }
+      });
+      sec.hidden = secShown === 0;
+    });
+    if (countEl) countEl.textContent = "숙어 " + shown + "개 표시 중";
+    if (emptyEl) emptyEl.hidden = shown !== 0;
+  }
+
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      filter = b.getAttribute("data-ew") || "all";
+      chips.forEach(function (x) {
+        var on = x === b;
+        x.classList.toggle("active", on);
+        x.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      apply();
+    });
+  });
+
+  if (search) {
+    search.addEventListener("input", function () {
+      query = norm(search.value);
+      apply();
+    });
+  }
+
+  Array.prototype.forEach.call(app.querySelectorAll(".ew-star[data-ew-star]"), function (b) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var id = b.getAttribute("data-ew-star");
+      var i = saved.indexOf(id);
+      if (i === -1) saved.push(id); else saved.splice(i, 1);
+      save();
+      paintStars();
+      if (filter === "saved") apply();
+    });
+  });
+
+  function setHide(on) {
+    document.body.classList.toggle("ew-hide", on);
+    if (hideBtn) {
+      hideBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      hideBtn.textContent = on ? "👁 뜻 보이기" : "🙈 뜻 가리기";
+      hideBtn.title = on ? "뜻 보이기" : "뜻 가리기";
+    }
+    Array.prototype.forEach.call(app.querySelectorAll(".ew-card.revealed"), function (c) {
+      c.classList.remove("revealed");
+      var cov = c.querySelector(".ew-cover");
+      var ph = c.querySelector(".ew-phrase");
+      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + " 뜻 보기");
+    });
+  }
+  if (hideBtn) hideBtn.addEventListener("click", function () {
+    setHide(!document.body.classList.contains("ew-hide"));
+  });
+  cards.forEach(function (card) {
+    card.addEventListener("click", function (e) {
+      if (!document.body.classList.contains("ew-hide")) return;
+      if (e.target && e.target.closest && e.target.closest(".ew-star")) return;
+      card.classList.toggle("revealed");
+      var cov = card.querySelector(".ew-cover");
+      var ph = card.querySelector(".ew-phrase");
+      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + (card.classList.contains("revealed") ? " 뜻 다시 가리기" : " 뜻 보기"));
+    });
+  });
+
+  paintStars();
+  apply();
+
+  /* quiz */
+  var quiz = document.getElementById("ewQuiz");
+  if (!quiz) return;
+  var qs = Array.prototype.slice.call(quiz.querySelectorAll(".ew-q"));
+  var total = qs.length;
+  var correctEl = document.getElementById("ewQuizCorrect");
+  var doneEl = document.getElementById("ewQuizDone");
+  var resultEl = document.getElementById("ewQuizResult");
+  var resetBtn = document.getElementById("ewQuizReset");
+  var state = {};
+
+  function paintQuiz() {
+    var c = 0, d = 0;
+    qs.forEach(function (q) { var k = q.getAttribute("data-ewq"); if (state[k]) { d += 1; if (state[k].ok) c += 1; } });
+    if (correctEl) correctEl.textContent = String(c);
+    if (doneEl) doneEl.textContent = String(d);
+    if (resultEl) {
+      if (d === total && total > 0) {
+        resultEl.hidden = false;
+        resultEl.textContent = "10문항 중 " + c + "개 정답! " + (c === total ? "만점이에요 — 토익 숙어 준비 완료 🎉" : (c >= 7 ? "잘하고 있어요. 틀린 문항의 해설을 한 번 더 읽어 보세요." : "해설을 읽고 ↺ 다시 풀기로 복습해 보세요."));
+      } else {
+        resultEl.hidden = true;
+        resultEl.textContent = "";
+      }
+    }
+  }
+  function resetQuiz() {
+    state = {};
+    qs.forEach(function (q) {
+      q.removeAttribute("data-answered");
+      q.classList.remove("is-correct", "is-wrong");
+      Array.prototype.forEach.call(q.querySelectorAll(".ew-opt"), function (b) {
+        b.disabled = false;
+        b.classList.remove("correct", "wrong", "dim");
+      });
+      var ex = q.querySelector(".ew-exp");
+      if (ex) ex.hidden = true;
+    });
+    paintQuiz();
+  }
+  qs.forEach(function (q) {
+    var ans = parseInt(q.getAttribute("data-a"), 10);
+    var opts = Array.prototype.slice.call(q.querySelectorAll(".ew-opt"));
+    opts.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (q.getAttribute("data-answered") === "1") return;
+        var pick = parseInt(b.getAttribute("data-i"), 10);
+        var ok = pick === ans;
+        q.setAttribute("data-answered", "1");
+        q.classList.add(ok ? "is-correct" : "is-wrong");
+        opts.forEach(function (x, j) {
+          x.disabled = true;
+          if (j === ans) x.classList.add("correct");
+          else if (j === pick) x.classList.add("wrong");
+          else x.classList.add("dim");
+        });
+        var ex = q.querySelector(".ew-exp");
+        if (ex) ex.hidden = false;
+        state[q.getAttribute("data-ewq")] = { ok: ok };
+        paintQuiz();
+      });
+    });
+  });
+  if (resetBtn) resetBtn.addEventListener("click", resetQuiz);
+  paintQuiz();
+})();
+
 /* ---------- footer visitor counter (Cloudflare Worker · anonymous UV · KST) ---------- */
 (function () {
   "use strict";
