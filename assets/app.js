@@ -711,7 +711,7 @@
   "use strict";
   var app = document.getElementById("ewApp");
   if (!app) return;
-  var KEY = "geulbaekgae-ew-saved";
+  var KEY = app.getAttribute("data-ew-key") || "geulbaekgae-ew-saved";
   var cards = Array.prototype.slice.call(app.querySelectorAll(".ew-card"));
   var sections = Array.prototype.slice.call(app.querySelectorAll(".ew-theme"));
   var chips = Array.prototype.slice.call(app.querySelectorAll(".ew-chip[data-ew]"));
@@ -847,7 +847,7 @@
     if (resultEl) {
       if (d === total && total > 0) {
         resultEl.hidden = false;
-        resultEl.textContent = "10문항 중 " + c + "개 정답! " + (c === total ? "만점이에요 — 토익 숙어 준비 완료 🎉" : (c >= 7 ? "잘하고 있어요. 틀린 문항의 해설을 한 번 더 읽어 보세요." : "해설을 읽고 ↺ 다시 풀기로 복습해 보세요."));
+        resultEl.textContent = total + "문항 중 " + c + "개 정답! " + (c === total ? "만점이에요 — 토익 숙어 준비 완료 🎉" : (c >= Math.ceil(total * 0.7) ? "잘하고 있어요. 틀린 문항의 해설을 한 번 더 읽어 보세요." : "해설을 읽고 ↺ 다시 풀기로 복습해 보세요."));
       } else {
         resultEl.hidden = true;
         resultEl.textContent = "";

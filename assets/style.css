@@ -664,6 +664,9 @@ body.word-open { overflow: hidden; }
 
 .idioms-strip { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; margin: 22px 0 0; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--gold); border-radius: var(--radius); box-shadow: var(--shadow-sm); color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s; }
 .idioms-strip:hover { text-decoration: none; border-color: var(--gold); box-shadow: var(--shadow); transform: translateY(-1px); }
+.idioms-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 8px 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
+.idioms-links a { color: var(--accent); }
+.idioms-links a:hover { text-decoration: underline; }
 .ew-tag { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold-ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .ew-strip-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; }
 .ew-strip-sub { font-size: 13px; color: var(--ink-3); font-weight: 600; }
@@ -743,6 +746,8 @@ body.ew-hide .ew-card.revealed { border-color: var(--accent); }
 .ew-quiz-head { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .ew-quiz-result { margin: 12px 0 0; padding: 11px 14px; border-radius: 10px; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold-ink); font-size: 14px; font-weight: 800; }
 .ew-quiz-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.ew-quiz-list.ew-quiz-2col { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 760px) { .ew-quiz-list.ew-quiz-2col { grid-template-columns: minmax(0, 1fr); } }
 .ew-q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 16px; }
 .ew-q.is-correct { border-color: var(--ok); }
 .ew-q.is-wrong { border-color: var(--ng); }
