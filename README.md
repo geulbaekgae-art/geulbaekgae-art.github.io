@@ -6,7 +6,7 @@
 - YouTube: https://www.youtube.com/@geulbaekgae2026
 - Instagram: https://www.instagram.com/geulbaekgae2026/
 - 첫 글: Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
-- 발행 호(최신순): Issue 38 — [[경제영어] ‘부어라 마셔라’는 옛말…점심 뷔페·홈파티로 달라진 송년회 (Econ Daily #38)](https://geulbaekgae-art.github.io/posts/issue-38.html) · Issue 37 — [[경제영어] 삼성전자 배당 막차 12월 28일…잔여 주주환원 55조~75조 원, 미 10년물 5.03%·연준 1월 인상 85% (Econ Daily #37)](https://geulbaekgae-art.github.io/posts/issue-37.html) · Issue 36 — [[경제영어] ‘페이스 스틸러’ 북한 해커, AI 영상통화로 얼굴 훔쳐 가상화폐 4억 달러 탈취 (Econ Daily #36)](https://geulbaekgae-art.github.io/posts/issue-36.html) · Issue 35 — [[경제영어] 무료 배달의 딜레마 — 원룸·오피스텔 56.5% ‘거의 다 무료 배달’, 수수료 상한제는 국회서 1년 넘게 멈춰 (Econ Daily #35)](https://geulbaekgae-art.github.io/posts/issue-35.html) · Issue 34 — [[경제영어] EU, 1월 1일 러시아산 LNG 수입 전면 금지…가스 저장 충전율 54.7%, 한파가 변수 (Econ Daily #34)](https://geulbaekgae-art.github.io/posts/issue-34.html) · Issue 33 — [[경제영어] 일본, 5년간 민관 160조엔 성장전략 확정…반도체 39조4천억엔·2027년도 예산안 사상 최대 151조6,587억엔 (Econ Daily #33)](https://geulbaekgae-art.github.io/posts/issue-33.html) · Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
+- 발행 호(최신순): Issue 39 — [[경제영어] 듀프 소비부터 모닝 레이브까지…2026년 라이프스타일 키워드 결산 (Econ Daily #39)](https://geulbaekgae-art.github.io/posts/issue-39.html) · Issue 38 — [[경제영어] ‘부어라 마셔라’는 옛말…점심 뷔페·홈파티로 달라진 송년회 (Econ Daily #38)](https://geulbaekgae-art.github.io/posts/issue-38.html) · Issue 37 — [[경제영어] 삼성전자 배당 막차 12월 28일…잔여 주주환원 55조~75조 원, 미 10년물 5.03%·연준 1월 인상 85% (Econ Daily #37)](https://geulbaekgae-art.github.io/posts/issue-37.html) · Issue 36 — [[경제영어] ‘페이스 스틸러’ 북한 해커, AI 영상통화로 얼굴 훔쳐 가상화폐 4억 달러 탈취 (Econ Daily #36)](https://geulbaekgae-art.github.io/posts/issue-36.html) · Issue 35 — [[경제영어] 무료 배달의 딜레마 — 원룸·오피스텔 56.5% ‘거의 다 무료 배달’, 수수료 상한제는 국회서 1년 넘게 멈춰 (Econ Daily #35)](https://geulbaekgae-art.github.io/posts/issue-35.html) · Issue 34 — [[경제영어] EU, 1월 1일 러시아산 LNG 수입 전면 금지…가스 저장 충전율 54.7%, 한파가 변수 (Econ Daily #34)](https://geulbaekgae-art.github.io/posts/issue-34.html) · Issue 33 — [[경제영어] 일본, 5년간 민관 160조엔 성장전략 확정…반도체 39조4천억엔·2027년도 예산안 사상 최대 151조6,587억엔 (Econ Daily #33)](https://geulbaekgae-art.github.io/posts/issue-33.html) · Issue 32 — [[경제영어] 중국 희토류 수출 제한 vs 미국 반도체법, 트럼프 "무역전쟁 우려" | 미·중 휴전 6개월 연장 (Econ Daily #32)](https://geulbaekgae-art.github.io/posts/issue-32.html)
 
 **글백개 · @geulbaekgae2026** 블로그는 특정 과목 하나가 아니라 **여러 시리즈를 한 브랜드(네이비 `#0d223c` + 골드 `#f4b740`)** 로 묶는 허브입니다.
 홈 첫 화면(`#series`)의 카드 그리드가 시리즈 입구이고, 새 시리즈는 `build_blog.py`의 `SERIES` 목록에 항목 하나만 추가하면 카드가 생깁니다.
@@ -42,9 +42,9 @@
 - 👀 **해석 가리기** · 🔠 **글씨 크기** — 90% ~ 130%
 - 💬 **토론 질문 Q1–Q5** — 관점 A / B 영·한 모범답안 접어 보기
 
-## Issue 38 학습 기능
+## Issue 38 · 39 학습 기능
 
-- 🎧 **원어민 음성 MP3 다시 추가** — Issue 32와 같은 규격(en-US-AndrewNeural, 모노 48 kbps)으로 `assets/audio/issue-38-p1~p4.mp3` · `issue-38-full.mp3` · 핵심 어휘 10개 `issue-38-v01~v10.mp3` 15개를 제공합니다.
+- 🎧 **원어민 음성 MP3** — Issue 32와 같은 규격(en-US-AndrewNeural, 모노 48 kbps)으로 `assets/audio/issue-38-p1~p4.mp3` · `issue-38-full.mp3` · 핵심 어휘 10개 `issue-38-v01~v10.mp3`, `issue-39-p1~p4.mp3` · `issue-39-full.mp3` · `issue-39-v01~v10.mp3` 각 15개를 제공합니다.
 - ⏯ **배속 · 반복 · 진행바 탐색** — `0.75× · 1.0× · 1.25× · 1.5×`, 문단 `▶ 듣기` · `🔁 문단 반복`, 전체 `▶` 재생
 - ✍️ **2단 병렬 퀴즈 25문항** · 💡 **어휘 팝업·내 단어장** · 👀 **해석 가리기** · 🔠 **글씨 크기** — Issue 33 이후 기능 그대로
 
@@ -78,8 +78,8 @@
 │   ├── pg1.png          # Issue 32 1쪽 미리보기
 │   ├── pg33.png         # Issue 33 1쪽 미리보기
 │   ├── pg34.png         # Issue 34 1쪽 미리보기
-│   ├── pdf/             # 호별 Econ Daily PDF (Issue32~38-EconDailyEnglish.pdf) — 글마다 PDF 다운로드 버튼
-│   └── audio/           # Issue 32 · 38 원어민 음성 MP3 (p1~p4, full, v01~v10)
+│   ├── pdf/             # 호별 Econ Daily PDF (Issue32~39-EconDailyEnglish.pdf) — 글마다 PDF 다운로드 버튼
+│   └── audio/           # Issue 32 · 38 · 39 원어민 음성 MP3 (p1~p4, full, v01~v10)
 ├── posts.json           # 발행된 Issue 인덱스 + 브랜드/채널/수학 시리즈 정보 (자동 발행·미니앱 연동용)
 ├── rss.xml              # RSS 2.0 피드
 ├── sitemap.xml          # 사이트맵
