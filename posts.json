@@ -82,8 +82,8 @@
       "econ": {
         "name": "Econ Daily English",
         "subtitle": "매일 아침 경제 뉴스로 배우는 실전 영어 노트",
-        "latest": 39,
-        "issues": 8
+        "latest": 40,
+        "issues": 9
       },
       "python": {
         "name": "파이썬 독학 입문 완성편",
@@ -110,7 +110,7 @@
       }
     }
   },
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "filters": [
     "전체",
     "경제영어",
@@ -124,9 +124,66 @@
     "증시·배당",
     "미국금리",
     "소비·유통",
-    "라이프·트렌드"
+    "라이프·트렌드",
+    "여행·관광"
   ],
   "posts": [
+    {
+      "issue": 40,
+      "slug": "issue-40",
+      "path": "posts/issue-40.html",
+      "url": "https://geulbaekgae-art.github.io/posts/issue-40.html",
+      "title": "[경제영어] 다이소·올리브영·찜질방 — 외국인이 푹 빠진 'K-일상'의 재발견 (Econ Daily #40)",
+      "title_en": "Daiso, Olive Young, Jjimjilbang: The Korea Tourists Found in Daily Life",
+      "date": "2027-01-02",
+      "level": "B1 중급",
+      "tags": [
+        "경제영어",
+        "여행·관광"
+      ],
+      "keywords": [
+        "경제영어",
+        "시사영어",
+        "영어공부",
+        "K-일상",
+        "다이소",
+        "올리브영",
+        "EconDailyEnglish",
+        "글백개",
+        "경제영어 뉴스",
+        "매일 경제영어",
+        "이콘 데일리 잉글리시",
+        "글백개 경제영어",
+        "글백개 블로그",
+        "Econ Daily English"
+      ],
+      "excerpt": "서울시에 따르면 2026년 1~10월 서울을 찾은 외국인은 1,480만 명으로, 1년 전 같은 기간의 1,215만 명보다 21.8% 늘어 지난해 연간 방문객 수(1,454만 명)를 이미 넘어섰습니다. 아성다이소 자료에 따르면 같은 기간 다이소 외국인 해외카드 매출은 약 70% 늘었고, 1~9월 서울 사우나·대중목욕탕 외국인 카드 결제액은 42.4% 늘었습니다.",
+      "description": "서울시에 따르면 2026년 1~10월 서울을 찾은 외국인은 1,480만 명으로 전년 동기(1,215만 명)보다 21.8% 늘어 지난해 연간 방문객 수(1,454만 명)를 이미 넘어섰습니다. 외국인 크리에이터들이 소셜미디어에 올리는 영상은 궁궐 대신 일상입니다 — 검정 롱패딩에 슬리퍼를 신고 아이스 아메리카노를 든 모습, 수면바지를 입고 쇼핑하는 모습, 다이소 쇼핑 영상과 올리브영 큰 토트백, 찜질방. 아성다이소에 따르면 2026년 1~10월 다이소 외국인 해외카드 매출은 1년 전보다 약 70% 늘었고, 1~9월 서울 사우나·대중목욕탕 외국인 카드 결제액은 42.4%(결제 건수 32.9%) 늘었습니다. 편의점 바나나라테는 외국인 관광객 사이에서 먼저 입소문을 탄 뒤 한국인에게도 인기를 얻었고, 이은희 인하대 소비자학과 명예교수는 외국인이 좋아하는 것을 읽어 내면 새로운 여행 상품을 만들 수 있다고 말했습니다 — 오늘의 경제 뉴스를 영어로 읽고 핵심 어휘 20개와 표현 8개, 25문항 퀴즈로 익혀 보세요. (Econ Daily English Issue 40 · B1 중급)",
+      "thumbnail": "assets/chart40.png",
+      "chart": "assets/chart40.png",
+      "pdf": "assets/pdf/Issue40-EconDailyEnglish.pdf",
+      "pdfName": "EconDaily-Issue40.pdf",
+      "pdfSize": "0.5MB",
+      "study": {
+        "audio": true,
+        "speed": [
+          0.75,
+          1.0,
+          1.25,
+          1.5
+        ],
+        "repeat": true,
+        "translationToggle": true,
+        "vocabPopup": true,
+        "wordbook": true,
+        "quiz": 25,
+        "quizLayout": "two-column",
+        "fontScale": [
+          0.9,
+          1.3
+        ]
+      }
+    },
     {
       "issue": 39,
       "slug": "issue-39",
