@@ -766,6 +766,24 @@ body.ew-hide .ew-card.revealed { border-color: var(--accent); }
 .ew-exp { margin: 11px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border-left: 3px solid var(--accent); font-size: calc(13.2px * var(--fs)); line-height: 1.62; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; }
 .ew-exp-tag { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 5px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; }
 
+/* ---------- 이콘 워드 #3 — 발음 함정 30선 (2027-01-01) ---------- */
+.ew-pron-guide { margin: 0 0 14px; padding: 12px 15px; border-radius: var(--radius); background: var(--gold-soft); border: 1px solid var(--gold); color: var(--ink); font-size: 13.5px; line-height: 1.68; word-break: keep-all; overflow-wrap: anywhere; }
+.ew-pron-guide code { padding: 1px 5px; border-radius: 5px; background: var(--surface); border: 1px solid var(--line); font-size: 12.5px; font-weight: 700; }
+.ew-pron-guide .ew-guide-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 11.5px; font-weight: 800; }
+.ew-pron-guide .ew-guide-k b { color: var(--accent-2); }
+.ew-pron-guide s { color: var(--ink-3); }
+.ew-ipa { font-weight: 700; color: var(--ink); letter-spacing: 0; }
+.ew-pros { font-size: 15px; font-weight: 600; color: var(--ink-2); }
+.ew-pros b { font-weight: 800; color: var(--accent-2); }
+.ew-beat-n { display: inline-block; padding: 0 7px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold-ink); font-size: 11px; font-weight: 800; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ew-pron-line, .ew-beat-line { display: block; }
+.ew-pron-line { line-height: 1.95; }
+.ew-pron-line .ew-arrow, .ew-beat-line .ew-arrow { margin: 0 5px; }
+.ew-beat-line { margin-top: 3px; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); overflow-wrap: anywhere; }
+.ew-beat s { color: var(--ink-3); text-decoration-thickness: 1.5px; }
+.ew-chunks b { font-weight: 800; color: var(--ink); }
+.ew-arrow { color: var(--ink-3); font-weight: 700; }
+
 @media (max-width: 640px) {
   .idioms-strip { padding: 12px 14px; gap: 4px 10px; }
   .ew-strip-go { margin-left: 0; }
@@ -779,6 +797,9 @@ body.ew-hide .ew-card.revealed { border-color: var(--accent); }
   .ew-note { grid-template-columns: 38px minmax(0, 1fr); gap: 7px; }
   .ew-theme-title { font-size: 16px; }
   .ew-legend span { margin-left: 4px; }
+  .ew-pron-guide { font-size: 12.8px; padding: 11px 12px; }
+  .ew-pron-line { line-height: 1.85; }
+  .ew-beat-line { font-size: 12px; }
 }
 @media (max-width: 420px) {
   .topnav a.nav-idioms { padding: 6px 8px; font-size: 12.5px; }

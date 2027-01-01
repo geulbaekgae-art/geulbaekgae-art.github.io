@@ -712,6 +712,11 @@
   var app = document.getElementById("ewApp");
   if (!app) return;
   var KEY = app.getAttribute("data-ew-key") || "geulbaekgae-ew-saved";
+  /* 2027-01-01: #3(발음 함정)처럼 다른 낱말을 쓰는 편은 data-ew-* 로 문구를 바꿀 수 있음 — 없으면 #1·#2 기존 문구 그대로 */
+  var NOUN = app.getAttribute("data-ew-noun") || "숙어";
+  var HIDE = app.getAttribute("data-ew-hide") || "뜻";
+  var SAVE = app.getAttribute("data-ew-save") || "숙어장";
+  var PERFECT = app.getAttribute("data-ew-perfect") || "만점이에요 — 토익 숙어 준비 완료 🎉";
   var cards = Array.prototype.slice.call(app.querySelectorAll(".ew-card"));
   var sections = Array.prototype.slice.call(app.querySelectorAll(".ew-theme"));
   var chips = Array.prototype.slice.call(app.querySelectorAll(".ew-chip[data-ew]"));
@@ -740,8 +745,8 @@
       var card = b.closest(".ew-card");
       var phrase = card ? card.querySelector(".ew-phrase") : null;
       var name = phrase ? phrase.textContent : "";
-      b.setAttribute("aria-label", name + (on ? " 내 숙어장에서 빼기" : " 내 숙어장 저장"));
-      b.title = on ? "내 숙어장에서 빼기" : "내 숙어장 저장";
+      b.setAttribute("aria-label", name + (on ? " 내 " + SAVE + "에서 빼기" : " 내 " + SAVE + " 저장"));
+      b.title = on ? "내 " + SAVE + "에서 빼기" : "내 " + SAVE + " 저장";
     });
     if (savedN) savedN.textContent = String(saved.length);
   }
@@ -762,7 +767,7 @@
       });
       sec.hidden = secShown === 0;
     });
-    if (countEl) countEl.textContent = "숙어 " + shown + "개 표시 중";
+    if (countEl) countEl.textContent = NOUN + " " + shown + "개 표시 중";
     if (emptyEl) emptyEl.hidden = shown !== 0;
   }
 
@@ -801,14 +806,14 @@
     document.body.classList.toggle("ew-hide", on);
     if (hideBtn) {
       hideBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      hideBtn.textContent = on ? "👁 뜻 보이기" : "🙈 뜻 가리기";
-      hideBtn.title = on ? "뜻 보이기" : "뜻 가리기";
+      hideBtn.textContent = on ? "👁 " + HIDE + " 보이기" : "🙈 " + HIDE + " 가리기";
+      hideBtn.title = on ? HIDE + " 보이기" : HIDE + " 가리기";
     }
     Array.prototype.forEach.call(app.querySelectorAll(".ew-card.revealed"), function (c) {
       c.classList.remove("revealed");
       var cov = c.querySelector(".ew-cover");
       var ph = c.querySelector(".ew-phrase");
-      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + " 뜻 보기");
+      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + " " + HIDE + " 보기");
     });
   }
   if (hideBtn) hideBtn.addEventListener("click", function () {
@@ -821,7 +826,7 @@
       card.classList.toggle("revealed");
       var cov = card.querySelector(".ew-cover");
       var ph = card.querySelector(".ew-phrase");
-      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + (card.classList.contains("revealed") ? " 뜻 다시 가리기" : " 뜻 보기"));
+      if (cov) cov.setAttribute("aria-label", (ph ? ph.textContent : "") + (card.classList.contains("revealed") ? " " + HIDE + " 다시 가리기" : " " + HIDE + " 보기"));
     });
   });
 
@@ -847,7 +852,7 @@
     if (resultEl) {
       if (d === total && total > 0) {
         resultEl.hidden = false;
-        resultEl.textContent = total + "문항 중 " + c + "개 정답! " + (c === total ? "만점이에요 — 토익 숙어 준비 완료 🎉" : (c >= Math.ceil(total * 0.7) ? "잘하고 있어요. 틀린 문항의 해설을 한 번 더 읽어 보세요." : "해설을 읽고 ↺ 다시 풀기로 복습해 보세요."));
+        resultEl.textContent = total + "문항 중 " + c + "개 정답! " + (c === total ? PERFECT : (c >= Math.ceil(total * 0.7) ? "잘하고 있어요. 틀린 문항의 해설을 한 번 더 읽어 보세요." : "해설을 읽고 ↺ 다시 풀기로 복습해 보세요."));
       } else {
         resultEl.hidden = true;
         resultEl.textContent = "";
